@@ -403,7 +403,7 @@ function nasopharynx(): TnmClassification {
 function oropharynxP16Positif(pathologic: boolean): TnmClassification {
   return {
     edition: AJCC8,
-    title: 'Oropharynx p16+ (HPV)',
+    title: 'Oropharynx HPV positif (p16+)',
     T: T_OROPHARYNX_P16_POS,
     N: pathologic
       ? [
@@ -467,7 +467,7 @@ export function getTnmClassification({ localisation, pathologic, p16Positif }: T
     case 'Oropharynx':
       return p16Positif
         ? oropharynxP16Positif(pathologic)
-        : standard('Oropharynx p16−', T_OROPHARYNX_P16_NEG, pathologic);
+        : standard('Oropharynx HPV négatif (p16−)', T_OROPHARYNX_P16_NEG, pathologic);
     case 'Cavité buccale':
       return standard('Cavité buccale et lèvre', T_CAVITE_BUCCALE, pathologic, [
         'DOI : profondeur d’invasion (et non épaisseur tumorale). Une érosion superficielle de l’os ou d’une alvéole dentaire par une tumeur gingivale ne suffit pas à classer T4.',

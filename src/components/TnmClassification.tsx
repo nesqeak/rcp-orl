@@ -3,7 +3,7 @@ import { TableProperties } from 'lucide-react';
 import { HistologieENT, LocalisationENT, SituationType } from '../types';
 import { HISTOLOGIES, LOCALISATIONS } from '../data/options';
 import { getTnmClassification, StageRow, TnmRow } from '../data/tnm';
-import { Card, ChoiceGrid, FieldRow, SectionLabel, SegmentedControl, Select, cx } from './ui';
+import { Card, ChoiceGrid, SectionLabel, SegmentedControl, Select, cx } from './ui';
 import { HPV_OPTIONS } from './clinicalFields';
 
 const SITUATION_OPTIONS: { value: SituationType; label: string }[] = [
@@ -113,9 +113,13 @@ export const TnmClassification: React.FC = () => {
           <Select value={histologie} options={HISTOLOGIES} onChange={setHistologie} />
         </div>
         {localisation === 'Oropharynx' && (
-          <FieldRow title="Statut p16 (HPV)" hint="Détermine la classification de l’oropharynx">
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <div>
+              <SectionLabel>Statut HPV (p16)</SectionLabel>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Recherche par immunohistochimie / PCR</p>
+            </div>
             <SegmentedControl value={p16Positif} options={HPV_OPTIONS} onChange={setP16Positif} />
-          </FieldRow>
+          </div>
         )}
       </Card>
 
