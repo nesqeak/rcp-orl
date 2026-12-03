@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, CheckCircle2, ChevronDown, ChevronRight, Filter, GitFork, Search, ShieldAlert } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronDown, ChevronRight, Filter, GitFork, Search } from 'lucide-react';
 import { RcpFormData, SituationType } from '../types';
 import { DECISION_TREE_NODES, DEFAULT_EXPANDED_NODE_IDS, TreeNode } from '../data/decisionTree';
 import { cx } from './ui';
@@ -112,32 +112,6 @@ export const DecisionTree: React.FC<DecisionTreeProps> = ({ onSelectCase }) => {
               </button>
             ))}
           </div>
-        </div>
-      </div>
-
-      <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/60 rounded-xl p-3.5 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-3 shadow-xs">
-        <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-        <div className="space-y-1">
-          <p className="font-semibold text-amber-950 dark:text-amber-100">
-            Règles d’or de prescription (Doses & Potentialisations) :
-          </p>
-          <ul className="list-disc list-inside space-y-0.5 text-amber-800 dark:text-amber-300/90 text-[11px]">
-            <li>
-              <strong>Haut risque adjuvant (R1/R2 ou RC majeure) :</strong> Dose = <strong>66 Gy</strong> si
-              potentialisée par cisplatine, ou <strong>63.6 Gy</strong> sans cisplatine.
-            </li>
-            <li>
-              <strong>Cisplatine de potentialisation en adjuvant :</strong> Strictement réservé aux{' '}
-              <strong>carcinomes épidermoïdes</strong>. Toute autre histologie (CAC, ADK, etc.) reçoit une radiothérapie
-              seule sans chimiothérapie.
-            </li>
-            <li>
-              <strong>Stéréotaxie post-opératoire (36 Gy) :</strong> Réservée à la{' '}
-              <strong>Cavité buccale ou Oropharynx STRICTEMENT</strong>, impérativement{' '}
-              <strong>pN0 et sans embols vasculaires</strong> : pT2 ≥ 3 cm avec marges &gt; 5 mm, ou pT1/pT2 &lt; 3 cm
-              avec marges &lt; 5 mm, recoupe négative ou <strong>marges R1/R2</strong>.
-            </li>
-          </ul>
         </div>
       </div>
 
