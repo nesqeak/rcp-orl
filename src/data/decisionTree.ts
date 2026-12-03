@@ -44,7 +44,7 @@ export const DECISION_TREE_NODES: TreeNode[] = [
       'Critère : Marges R1/R2 OU RC majeure ganglionnaire',
       'Hors critères Stéréotaxie Post-Op 36Gy (Cavité buccale/Oropharynx pN0 sans embols pT1/pT2 < 3 cm)',
     ],
-    prescription: 'Radiothérapie 66Gy potentialisée par du cisplatine 40mg/m2',
+    prescription: 'Radiothérapie 66Gy potentialisée par du cisplatine',
     doseBadgeColor: 'bg-rose-600 text-white font-bold',
     rationale:
       'En situation R1/R2 ou RC majeure (hors indication de stéréotaxie post-op 36Gy), la dose est portée à 66 Gy avec potentialisation par cisplatine hebdomadaire chez les carcinomes épidermoïdes éligibles.',
@@ -172,7 +172,7 @@ export const DECISION_TREE_NODES: TreeNode[] = [
       'Au moins 2 facteurs de risque intermédiaire cumulés',
       'En l’absence de marge R1/R2 et de RC majeure',
     ],
-    prescription: 'Radiothérapie 60Gy potentialisée par du cisplatine 40mg/m2',
+    prescription: 'Radiothérapie 60Gy potentialisée par du cisplatine',
     doseBadgeColor: 'bg-purple-600 text-white font-bold',
     rationale:
       'Potentialisation par cisplatine hebdomadaire adjuvante sur 60 Gy réservée aux carcinomes épidermoïdes cumulant au moins 2 critères péjoratifs.',
@@ -259,7 +259,7 @@ export const DECISION_TREE_NODES: TreeNode[] = [
     badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800',
     condition: 'Nasopharynx UCNT T1N1, T2N0 ou T2N1 (TNM9)',
     keyRules: [
-      'Radiochimiothérapie concomitante : RT 70 Gy en 33–35 fractions + cisplatine 100 mg/m² toutes les 3 semaines ou 40 mg/m² hebdomadaire (cumul ≥ 200 mg/m²)',
+      'Radiochimiothérapie concomitante : RT 70 Gy en 33–35 fractions + cisplatine',
       'Particulièrement indiquée pour les T2N1',
       'Sous-groupe à faible risque (ADN EBV plasmatique bas et/ou atteinte ganglionnaire limitée, hors T2N1) ➔ RT 70 Gy seule possible',
     ],
@@ -317,7 +317,7 @@ export const DECISION_TREE_NODES: TreeNode[] = [
     condition: 'Nasopharynx UCNT T1-2 N2, T3 N1-2, T4 ou N3 (TNM9)',
     keyRules: [
       'Induction GP (ou TPF) toutes les 3 semaines × 3 (2 au minimum) ; imagerie ≤ 14 jours après la dernière cure, RT-chimio ≤ 28 jours après le J1 de la dernière cure',
-      'Puis RT 70 Gy + cisplatine 100 mg/m² toutes les 3 semaines ou 40 mg/m² hebdomadaire',
+      'Puis RT 70 Gy + cisplatine',
       'Résidu post-induction 70 Gy, extension pré-induction ≥ 60 Gy',
       'Sans induction ➔ RT-chimio puis chimiothérapie adjuvante (PF, GP ou capécitabine)',
       'Capécitabine métronomique 650 mg/m² × 2/j pendant 1 an après induction + RT-chimio (sauf T3N1), surtout si ADN EBV persistant ou résidu',
@@ -372,10 +372,10 @@ export const DECISION_TREE_NODES: TreeNode[] = [
     badgeColor: 'bg-slate-100 text-slate-800 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
     condition: 'Localisation Nasopharynx, histologie autre qu’UCNT',
     keyRules: [
-      'Localement avancé (T > 2 ou N > 1) + éligible CDDP ➔ RT 70Gy + Cisplatine 40mg/m2',
+      'Localement avancé (T > 2 ou N > 1) + éligible CDDP ➔ RT 70Gy + Cisplatine',
       'Stade limité (T ≤ 2 et N ≤ 1) OU inéligible CDDP ➔ RT 70Gy seule',
     ],
-    prescription: 'RT 70Gy + Cisplatine 40mg/m2 (ou 70Gy seule)',
+    prescription: 'RT 70Gy + Cisplatine (ou 70Gy seule)',
     doseBadgeColor: 'bg-slate-700 text-white font-bold',
     rationale:
       'Chimioradiothérapie concomitante de référence pour les formes localement avancées du cavum.',
@@ -398,14 +398,14 @@ export const DECISION_TREE_NODES: TreeNode[] = [
     badgeColor: 'bg-teal-100 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800',
     condition: 'Statut HPV Positif (Oropharynx p16+)',
     keyRules: [
-      'Haut risque (T > 2 OU N > 1 OU ≥ 2 ganglions) + éligible CDDP ➔ RT 70Gy + Cisplatine 40mg/m2',
+      'Haut risque (T > 2 OU N > 1 OU ≥ 2 ganglions) + éligible CDDP ➔ RT 70Gy + Cisplatine',
       'Bon pronostic (T ≤ 2, N ≤ 1 et 1 seul ganglion) ➔ RT 70Gy seule',
       'Inéligible au cisplatine ➔ RT 70Gy seule (désescalade)',
     ],
-    prescription: 'RT 70Gy + Cisplatine 40mg/m2 (ou 70Gy seule)',
+    prescription: 'RT 70Gy + Cisplatine (ou 70Gy seule)',
     doseBadgeColor: 'bg-teal-600 text-white font-bold',
     rationale:
-      'Stratification pronostique majeure selon le nombre de ganglions et le stade T/N, avec cisplatine 40mg/m² hebdomadaire.',
+      'Stratification pronostique majeure selon le nombre de ganglions et le stade T/N.',
     sampleForm: {
       situation: 'tumeur_en_place',
       localisation: 'Oropharynx',
@@ -431,10 +431,10 @@ export const DECISION_TREE_NODES: TreeNode[] = [
       'Sans chimiothérapie d’induction',
       'Éligible au cisplatine',
     ],
-    prescription: 'Radiothérapie 70Gy potentialisée par du cisplatine 100mg/m2',
+    prescription: 'Radiothérapie 70Gy potentialisée par du cisplatine',
     doseBadgeColor: 'bg-red-600 text-white font-bold',
     rationale:
-      'Cisplatine haute dose tri-hebdomadaire (100 mg/m² J1-J22-J43) concomitant de référence pour les tumeurs HPV négatives localement avancées.',
+      'Radiochimiothérapie concomitante par cisplatine de référence pour les tumeurs HPV négatives localement avancées.',
     sampleForm: {
       situation: 'tumeur_en_place',
       localisation: 'Cavité buccale',
@@ -456,12 +456,12 @@ export const DECISION_TREE_NODES: TreeNode[] = [
     keyRules: [
       'Chimiothérapie d’induction préalable reçue',
       'Si réponse tumorale > 80% ➔ Radiothérapie 70Gy seule possible',
-      'Sinon ➔ Radiothérapie 70Gy potentialisée par cisplatine 40mg/m2 hebdomadaire',
+      'Sinon ➔ Radiothérapie 70Gy potentialisée par du cisplatine',
     ],
-    prescription: 'RT 70Gy + Cisplatine 40mg/m2 ou RT 70Gy si réponse > 80%',
+    prescription: 'RT 70Gy + Cisplatine ou RT 70Gy seule si réponse > 80%',
     doseBadgeColor: 'bg-violet-600 text-white font-bold',
     rationale:
-      'Adaptation de dose du cisplatine (hebdomadaire à 40 mg/m²) après toxicité cumulée d’une induction, ou radiothérapie seule en cas de réponse majeure.',
+      'Radiochimiothérapie par cisplatine après induction, ou radiothérapie seule en cas de réponse majeure.',
     sampleForm: {
       situation: 'tumeur_en_place',
       localisation: 'Hypopharynx',

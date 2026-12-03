@@ -21,14 +21,12 @@ export const isNasopharynxUcnt = (data: { localisation: string; histologie: stri
 
 const RT_SEULE: DoseProposition = 'Radiothérapie 70Gy';
 const RT_CISPLATINE: DoseProposition =
-  'Radiothérapie 70Gy potentialisée par du cisplatine 100mg/m2 toutes les 3 semaines ou 40mg/m2 hebdomadaire';
+  'Radiothérapie 70Gy potentialisée par du cisplatine';
 const INDUCTION_PUIS_RT_CISPLATINE: DoseProposition =
   'Chimiothérapie d’induction GP (ou TPF) puis radiothérapie 70Gy potentialisée par du cisplatine';
 
 const DOSE =
   'Radiothérapie IMRT avec guidage par l’image quotidien : 70 Gy en 33–35 fractions (2–2,12 Gy), 5 fractions par semaine sur 7 semaines ; 66–68 Gy envisageables pour une petite tumeur très répondeuse.';
-const CISPLATINE =
-  'Cisplatine concomitant : 100 mg/m² toutes les 3 semaines (3 cures) ou 40 mg/m² hebdomadaire (7 cures), dose cumulée visée ≥ 200 mg/m².';
 const ADN_EBV =
   'ADN EBV plasmatique à interpréter selon le test et le seuil validés localement : aucun seuil universel n’est recommandé.';
 const INDUCTION =
@@ -66,8 +64,7 @@ export function evaluateNasopharynxUcnt(data: RcpFormTumeurEnPlace): {
     return decide(
       RT_CISPLATINE,
       `${intro} Stade non déterminable sans le T : radiochimiothérapie concomitante par défaut, à discuter en RCP.`,
-      DOSE,
-      CISPLATINE
+      DOSE
     );
   }
 
@@ -86,8 +83,7 @@ export function evaluateNasopharynxUcnt(data: RcpFormTumeurEnPlace): {
       isT2N1
         ? `${intro} Stade IB T2N1 : radiochimiothérapie concomitante recommandée.`
         : `${intro} Stade IB : radiochimiothérapie concomitante recommandée ; elle peut être omise dans un sous-groupe à faible risque (ADN EBV bas et/ou atteinte ganglionnaire limitée).`,
-      DOSE,
-      CISPLATINE
+      DOSE
     );
   }
 
@@ -103,8 +99,7 @@ export function evaluateNasopharynxUcnt(data: RcpFormTumeurEnPlace): {
     return decide(
       RT_CISPLATINE,
       `${intro} T3N0 : radiochimiothérapie concomitante recommandée, sauf facteurs de faible risque (petite tumeur < 30 cc et/ou ADN EBV bas). Une chimiothérapie d’induction ou adjuvante peut aussi être proposée.`,
-      DOSE,
-      CISPLATINE
+      DOSE
     );
   }
 
