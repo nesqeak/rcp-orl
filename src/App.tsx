@@ -8,6 +8,7 @@ import { RcpForm } from './components/RcpForm';
 import { RcpResult } from './components/RcpResult';
 import { ContouringGuide } from './components/contouring/ContouringGuide';
 import { DecisionTree } from './components/DecisionTree';
+import { TnmClassification } from './components/TnmClassification';
 import { SavedCasesModal } from './components/SavedCasesModal';
 import { MobileFrame } from './components/MobileFrame';
 
@@ -94,6 +95,7 @@ export default function App() {
             onSelectAvisRcp={() => openRcpForm(null)}
             onSelectDecisionTree={() => setCurrentView('decision_tree')}
             onSelectContouring={openStandaloneContouring}
+            onSelectTnm={() => setCurrentView('tnm')}
             savedCases={savedCases}
             onOpenSavedCase={handleSelectSavedCase}
           />
@@ -116,6 +118,8 @@ export default function App() {
             onOpenDecisionTree={() => setCurrentView('decision_tree')}
           />
         )}
+
+        {currentView === 'tnm' && <TnmClassification />}
 
         {currentView === 'contouring' && <ContouringGuide formData={formData} rcpResult={result} />}
       </main>

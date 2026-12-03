@@ -1,5 +1,15 @@
 import React from 'react';
-import { Activity, BookmarkCheck, ChevronRight, GitFork, Layers, LucideIcon, ShieldAlert, UserCheck } from 'lucide-react';
+import {
+  Activity,
+  BookmarkCheck,
+  ChevronRight,
+  GitFork,
+  Layers,
+  LucideIcon,
+  ShieldAlert,
+  TableProperties,
+  UserCheck,
+} from 'lucide-react';
 import { SavedCase } from '../types';
 import { situationLabel } from '../utils/format';
 
@@ -7,6 +17,7 @@ interface HomeMenuProps {
   onSelectAvisRcp: () => void;
   onSelectContouring: () => void;
   onSelectDecisionTree: () => void;
+  onSelectTnm: () => void;
   savedCases: SavedCase[];
   onOpenSavedCase: (c: SavedCase) => void;
 }
@@ -26,6 +37,13 @@ const MENU_COLORS = {
     icon: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400',
     title: 'group-hover:text-emerald-700 dark:group-hover:text-emerald-400',
     chevron: 'group-hover:text-emerald-600 group-hover:bg-emerald-50',
+  },
+  amber: {
+    border: 'border-amber-100 hover:border-amber-500/50',
+    stripe: 'bg-amber-500',
+    icon: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400',
+    title: 'group-hover:text-amber-700 dark:group-hover:text-amber-400',
+    chevron: 'group-hover:text-amber-600 group-hover:bg-amber-50',
   },
   indigo: {
     border: 'border-indigo-100 hover:border-indigo-500/50',
@@ -86,6 +104,7 @@ export const HomeMenu: React.FC<HomeMenuProps> = ({
   onSelectAvisRcp,
   onSelectContouring,
   onSelectDecisionTree,
+  onSelectTnm,
   savedCases,
   onOpenSavedCase,
 }) => (
@@ -128,6 +147,13 @@ export const HomeMenu: React.FC<HomeMenuProps> = ({
         title="Recommandations de contourage"
         description="Volumes cibles (GTV/CTV), aires ganglionnaires & contraintes OAR"
         onClick={onSelectContouring}
+      />
+      <MenuItem
+        icon={TableProperties}
+        color="amber"
+        title="Classification TNM"
+        description="Catégories T, N, M et stades par localisation et situation"
+        onClick={onSelectTnm}
       />
     </div>
 

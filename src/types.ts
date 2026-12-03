@@ -1,4 +1,4 @@
-export type View = 'home' | 'rcp_form' | 'rcp_result' | 'contouring' | 'decision_tree';
+export type View = 'home' | 'rcp_form' | 'rcp_result' | 'contouring' | 'decision_tree' | 'tnm';
 
 export type SituationType = 'tumeur_en_place' | 'adjuvant';
 
