@@ -113,11 +113,11 @@ function evaluateTumeurEnPlace(data: RcpFormTumeurEnPlace): Decision {
   if (!cisplatineEligible && !isN0 && !statutHPV) {
     return chimiotherapieInduction
       ? decide(
-          'Radiothérapie 70Gy',
+          'Radiothérapie 70Gy en 33 à 35 fractions',
           'Inéligibilité au cisplatine, atteinte ganglionnaire (N > 0), statut HPV négatif avec chimiothérapie d’induction préalable.'
         )
       : decide(
-          'Radiothérapie 70Gy potentialisée par du cetuximab',
+          'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cetuximab',
           'Inéligibilité au cisplatine, atteinte ganglionnaire (N > 0), statut HPV négatif et absence de chimiothérapie d’induction.'
         );
   }
@@ -125,27 +125,27 @@ function evaluateTumeurEnPlace(data: RcpFormTumeurEnPlace): Decision {
   if (localisation === 'Nasopharynx') {
     return (isTGreaterThan2 || isNGreaterThan1) && cisplatineEligible
       ? decide(
-          'Radiothérapie 70Gy potentialisée par du cisplatine 40mg/m2',
+          'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine',
           'Carcinome du nasopharynx localement avancé (T > 2 ou N > 1) chez un patient éligible au cisplatine.'
         )
       : decide(
-          'Radiothérapie 70Gy',
+          'Radiothérapie 70Gy en 33 à 35 fractions',
           'Carcinome du nasopharynx de stade limité (T ≤ 2 et N ≤ 1) ou patient inéligible au cisplatine.'
         );
   }
 
   if (statutHPV) {
     if (!cisplatineEligible) {
-      return decide('Radiothérapie 70Gy', 'Tumeur HPV positive chez un patient non éligible au cisplatine.');
+      return decide('Radiothérapie 70Gy en 33 à 35 fractions', 'Tumeur HPV positive chez un patient non éligible au cisplatine.');
     }
     const isHighRiskHpv = isTGreaterThan2 || isNGreaterThan1 || nbGanglions === '2 et plus';
     return isHighRiskHpv
       ? decide(
-          'Radiothérapie 70Gy potentialisée par du cisplatine 40mg/m2',
+          'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine',
           'Tumeur HPV positive localement avancée (T > 2, N > 1 ou ≥ 2 ganglions) chez un patient éligible au cisplatine.'
         )
       : decide(
-          'Radiothérapie 70Gy',
+          'Radiothérapie 70Gy en 33 à 35 fractions',
           'Tumeur HPV positive de bon pronostic (T ≤ 2, N ≤ 1 et 1 seul ganglion envahi).'
         );
   }
@@ -154,27 +154,27 @@ function evaluateTumeurEnPlace(data: RcpFormTumeurEnPlace): Decision {
   if ((isTGreaterThan2 || !isN0) && cisplatineEligible) {
     return chimiotherapieInduction
       ? decide(
-          'Radiothérapie 70Gy potentialisée par du cisplatine 40mg/m2 ou Radiothérapie 70Gy si réponse > 80%',
+          'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine ou radiothérapie 70Gy en 33 à 35 fractions seule si réponse > 80%',
           'Tumeur HPV négative localement avancée (T > 2 ou N > 0), patient éligible au cisplatine, après chimiothérapie d’induction.'
         )
       : decide(
-          'Radiothérapie 70Gy potentialisée par du cisplatine 100mg/m2',
+          'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine',
           'Tumeur HPV négative localement avancée (T > 2 ou N > 0), patient éligible au cisplatine, sans chimiothérapie d’induction.'
         );
   }
 
   if ((isTGreaterThan2 || isNGreaterThan1) && !cisplatineEligible && !chimiotherapieInduction) {
     return decide(
-      'Radiothérapie 70Gy potentialisée par du cetuximab',
+      'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cetuximab',
       'Tumeur HPV négative (T > 2 ou N > 1), patient non éligible au cisplatine, sans chimiothérapie d’induction.'
     );
   }
 
   if (isTLessOrEqual2 && isN0) {
-    return decide('Radiothérapie 70Gy', 'Tumeur HPV négative de stade précoce (T ≤ 2 et N = 0).');
+    return decide('Radiothérapie 70Gy en 33 à 35 fractions', 'Tumeur HPV négative de stade précoce (T ≤ 2 et N = 0).');
   }
 
-  return decide('Radiothérapie 70Gy', 'Traitement standard de première intention pour tumeur en place.');
+  return decide('Radiothérapie 70Gy en 33 à 35 fractions', 'Traitement standard de première intention pour tumeur en place.');
 }
 
 // --- TRAITEMENT ADJUVANT ---
@@ -239,8 +239,8 @@ function evaluateAdjuvant(data: RcpFormAdjuvant): Decision {
 
     if (cisplatineEligible && isEpidermoide) {
       return decide(
-        'Radiothérapie 66Gy potentialisée par du cisplatine 40mg/m2',
-        `Critère(s) de haut risque post-opératoire (${riskDetails}) pour un carcinome épidermoïde chez un patient éligible au cisplatine : indication de Radiothérapie 66Gy potentialisée par du cisplatine 40mg/m2.`
+        'Radiothérapie 66Gy potentialisée par du cisplatine',
+        `Critère(s) de haut risque post-opératoire (${riskDetails}) pour un carcinome épidermoïde chez un patient éligible au cisplatine : indication de Radiothérapie 66Gy potentialisée par du cisplatine.`
       );
     }
     const reasonNoCisplatine = isEpidermoide
@@ -274,7 +274,7 @@ function evaluateAdjuvant(data: RcpFormAdjuvant): Decision {
 
   if (cisplatineEligible && isEpidermoide && criteriaCount >= 2) {
     return decide(
-      'Radiothérapie 60Gy potentialisée par du cisplatine 40mg/m2',
+      'Radiothérapie 60Gy potentialisée par du cisplatine',
       `Présence de ${criteriaCount} facteurs de risque intermédiaire (pT4, emboles, WPI, engainement, pN > 1, RC/ECE mineure) pour un carcinome épidermoïde chez un patient éligible au cisplatine.`
     );
   }

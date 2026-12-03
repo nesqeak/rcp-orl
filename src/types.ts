@@ -83,19 +83,17 @@ export interface RcpFormAdjuvant {
 export type RcpFormData = RcpFormTumeurEnPlace | RcpFormAdjuvant;
 
 export type DoseProposition =
-  | 'Radiothérapie 70Gy'
-  | 'Radiothérapie 70Gy potentialisée par du cisplatine 100mg/m2'
-  | 'Radiothérapie 70Gy potentialisée par du cisplatine 100mg/m2 toutes les 3 semaines ou 40mg/m2 hebdomadaire'
-  | 'Chimiothérapie d’induction GP (ou TPF) puis radiothérapie 70Gy potentialisée par du cisplatine'
-  | 'Radiothérapie 70Gy potentialisée par du cisplatine 40mg/m2'
-  | 'Radiothérapie 70Gy potentialisée par du cisplatine 40mg/m2 ou Radiothérapie 70Gy si réponse > 80%'
-  | 'Radiothérapie 70Gy potentialisée par du cetuximab'
-  | 'Radiothérapie 66Gy potentialisée par du cisplatine 40mg/m2'
+  | 'Radiothérapie 70Gy en 33 à 35 fractions'
+  | 'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine'
+  | 'Chimiothérapie d’induction GP (ou TPF) puis radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine'
+  | 'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine ou radiothérapie 70Gy en 33 à 35 fractions seule si réponse > 80%'
+  | 'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cetuximab'
+  | 'Radiothérapie 66Gy potentialisée par du cisplatine'
   | 'Radiothérapie 64.8Gy (2.4Gy/fx)'
   | 'Radiothérapie 63.6Gy'
   | 'Radiothérapie 63Gy (2.25Gy/fx)'
   | 'Radiothérapie 60.75Gy (2.25Gy/fx)'
-  | 'Radiothérapie 60Gy potentialisée par du cisplatine 40mg/m2'
+  | 'Radiothérapie 60Gy potentialisée par du cisplatine'
   | 'Radiothérapie 60Gy'
   | 'Radiothérapie STEREO POST OP 36Gy'
   | 'Surveillance';
