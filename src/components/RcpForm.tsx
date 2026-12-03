@@ -317,16 +317,6 @@ export const RcpForm: React.FC<RcpFormProps> = ({ onSubmit, onCancel, initialDat
           <FieldRow
             className="pt-1"
             title="Patient éligible au Cisplatine"
-            hint={
-              <>
-                Clairance créat &gt; 60 mL/min, audition & neurologie préservées
-                {!isEnPlace && state.histologie !== 'Carcinome épidermoïde' && (
-                  <span className="block text-amber-600 dark:text-amber-400 font-medium mt-0.5">
-                    (En adjuvant, la potentialisation par cisplatine ne s'applique qu'aux carcinomes épidermoïdes)
-                  </span>
-                )}
-              </>
-            }
           >
             <SegmentedControl
               value={state.cisplatineEligible}
