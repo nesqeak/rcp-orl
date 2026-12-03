@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Activity,
   BookmarkCheck,
   ChevronRight,
   GitFork,
@@ -59,11 +58,10 @@ interface MenuItemProps {
   title: string;
   description: string;
   color: keyof typeof MENU_COLORS;
-  badge?: string;
   onClick: () => void;
 }
 
-const MenuItem: React.FC<MenuItemProps> = ({ icon: Icon, title, description, color, badge, onClick }) => {
+const MenuItem: React.FC<MenuItemProps> = ({ icon: Icon, title, description, color, onClick }) => {
   const c = MENU_COLORS[color];
   return (
     <button
@@ -79,14 +77,7 @@ const MenuItem: React.FC<MenuItemProps> = ({ icon: Icon, title, description, col
             <Icon className="w-6 h-6" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h4 className={`text-base font-bold text-slate-900 dark:text-white transition-colors ${c.title}`}>{title}</h4>
-              {badge && (
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                  {badge}
-                </span>
-              )}
-            </div>
+            <h4 className={`text-base font-bold text-slate-900 dark:text-white transition-colors ${c.title}`}>{title}</h4>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{description}</p>
           </div>
         </div>
@@ -112,10 +103,6 @@ export const HomeMenu: React.FC<HomeMenuProps> = ({
     <div className="bg-gradient-to-br from-teal-800 to-slate-900 rounded-2xl p-4 text-white shadow-sm border border-teal-700/50 relative overflow-hidden">
       <div className="absolute top-0 right-0 -mt-2 -mr-2 w-24 h-24 bg-teal-500/10 rounded-full blur-xl pointer-events-none" />
       <div className="relative z-10">
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/20 text-teal-200 border border-teal-400/30 mb-2">
-          <Activity className="w-3 h-3 text-teal-300" />
-          Référentiel Oncologie ORL 2026
-        </span>
         <h2 className="text-xl font-bold tracking-tight text-white">Guide décisionnel & Contourages</h2>
         <p className="text-xs text-teal-100/80 mt-1 leading-relaxed">
           Assistant de poche pour réunions de concertation pluridisciplinaire (RCP) et planification de dose en
@@ -137,7 +124,6 @@ export const HomeMenu: React.FC<HomeMenuProps> = ({
         icon={GitFork}
         color="emerald"
         title="Arbre décisionnel"
-        badge="Synthèse"
         description="Vue d'ensemble par stade, histologie et situation (adjuvant vs en place)"
         onClick={onSelectDecisionTree}
       />
