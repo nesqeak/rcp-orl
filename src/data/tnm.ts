@@ -1,12 +1,11 @@
 import { LocalisationENT } from '../types';
 
 /**
- * Classifications TNM et regroupements en stades des cancers ORL (carcinomes).
- * UICC 9e édition (« UICC 9th Edition TNM Classification for Head and Neck Malignancies: What is New? »,
- * Turk Arch Otorhinolaryngol 2025, doi:10.4274/tao.2025.2025-11-14) : modifications
- * pour le nasopharynx, l'oropharynx HPV+ et les glandes salivaires ; les autres localisations sont inchangées par
- * rapport à la 8e édition (version corrigée 2018). Les tableaux 9e édition de l'oropharynx HPV+ et des glandes
- * salivaires restent à intégrer : la 8e édition est affichée avec un avertissement.
+ * Classifications TNM et regroupements en stades des cancers ORL (carcinomes), UICC 9e édition (2025), d'après
+ * Mondal J et al., « Decoding the UICC 9th Edition TNM Staging in Head and Neck Cancer: Key Updates for Clinical
+ * Practice », Asian Pac J Cancer Biol 2026;11(1):251-257 (doi:10.31557/APJCB.2026.11.1.251).
+ * Modifications majeures : nasopharynx, oropharynx HPV+, glandes salivaires ; mineures : cavité buccale, larynx
+ * sous-glottique. Oropharynx HPV−, hypopharynx, cavité nasale et sinus : inchangés par rapport à la 8e édition.
  */
 
 export interface TnmRow {
@@ -40,9 +39,7 @@ export interface TnmQuery {
   p16Positif: boolean;
 }
 
-const UICC9_INCHANGEE = 'UICC 9e édition (identique à la 8e)';
-const UICC9 = 'UICC/AJCC 9e édition';
-const AJCC8_A_METTRE_A_JOUR = '8e édition (9e à intégrer)';
+const UICC9 = 'UICC 9e édition';
 
 const TX: TnmRow = { code: 'TX', definition: 'Tumeur primitive non évaluable' };
 const TIS: TnmRow = { code: 'Tis', definition: 'Carcinome in situ' };
@@ -160,18 +157,6 @@ const T_OROPHARYNX_P16_NEG: TnmRow[] = [
   },
 ];
 
-const T_OROPHARYNX_P16_POS: TnmRow[] = [
-  { code: 'T0', definition: 'Pas de tumeur primitive identifiée' },
-  { code: 'T1', definition: 'Tumeur ≤ 2 cm' },
-  { code: 'T2', definition: 'Tumeur > 2 cm et ≤ 4 cm' },
-  { code: 'T3', definition: 'Tumeur > 4 cm, ou extension à la face linguale de l’épiglotte' },
-  {
-    code: 'T4',
-    definition:
-      'Maladie locale modérément avancée : envahissement du larynx, des muscles extrinsèques de la langue, du muscle ptérygoïdien médial, du palais dur, de la mandibule ou au-delà',
-  },
-];
-
 const T_HYPOPHARYNX: TnmRow[] = [
   TX,
   TIS,
@@ -231,11 +216,7 @@ const T_LARYNX: TnmRow[] = [
   { section: 'Étage sous-glottique' },
   { code: 'T1', definition: 'Tumeur limitée à l’étage sous-glottique' },
   { code: 'T2', definition: 'Extension à la (aux) corde(s) vocale(s), mobilité normale ou diminuée' },
-  {
-    code: 'T3',
-    definition:
-      'Tumeur limitée au larynx avec fixation cordale et/ou envahissement de l’espace paraglottique et/ou de la corticale interne du cartilage thyroïde',
-  },
+  { code: 'T3', definition: 'Tumeur limitée au larynx avec fixation cordale' },
   {
     code: 'T4a',
     definition:
@@ -292,19 +273,24 @@ const T_FOSSES_NASALES_ETHMOIDE: TnmRow[] = [
 
 const T_GLANDE_SALIVAIRE: TnmRow[] = [
   TX,
+  { code: 'T0', definition: 'Pas de tumeur primitive décelable' },
   TIS,
   { code: 'T1', definition: 'Tumeur ≤ 2 cm, sans extension extraparenchymateuse' },
   { code: 'T2', definition: 'Tumeur > 2 cm et ≤ 4 cm, sans extension extraparenchymateuse' },
-  { code: 'T3', definition: 'Tumeur > 4 cm et/ou extension extraparenchymateuse' },
+  {
+    code: 'T3',
+    definition:
+      'Tumeur > 4 cm, ou extension extraparenchymateuse macroscopique ou extension muqueuse / aux tissus mous d’un site adjacent, sans atteinte structurelle',
+  },
   {
     code: 'T4a',
     definition:
-      'Maladie modérément avancée : envahissement de la peau, de la mandibule, du conduit auditif et/ou du nerf facial',
+      'Envahissement des structures immédiatement adjacentes : peau, os, cartilage, parenchyme d’un organe plein, œsophage, trachée et/ou nerf nommé',
   },
   {
     code: 'T4b',
     definition:
-      'Maladie très avancée : envahissement de la base du crâne et/ou des apophyses ptérygoïdes, et/ou engainement de l’artère carotide',
+      'Envahissement au-delà des structures adjacentes : engainement de l’artère carotide, base du crâne (hors nasopharynx), rachis, extension intracrânienne, apex orbitaire, espace prévertébral, structures médiastinales, espace masticateur…',
   },
 ];
 
@@ -313,7 +299,7 @@ const T_GLANDE_SALIVAIRE: TnmRow[] = [
 // ---------------------------------------------------------------------------
 
 const standard = (title: string, T: TnmRow[], pathologic: boolean, extraNotes: string[] = []): TnmClassification => ({
-  edition: UICC9_INCHANGEE,
+  edition: UICC9,
   title,
   T,
   N: pathologic ? N_PATHOLOGIQUE : N_CLINIQUE,
@@ -338,7 +324,7 @@ function nasopharynx(): TnmClassification {
       {
         code: 'T2',
         definition:
-          'Extension à l’espace parapharyngé et/ou aux tissus mous adjacents (muscles ptérygoïdiens médial et latéral, muscles prévertébraux)',
+          'Extension à l’espace parapharyngé, ou envahissement des muscles ptérygoïdien médial, ptérygoïdien latéral et/ou prévertébraux',
       },
       {
         code: 'T3',
@@ -348,7 +334,7 @@ function nasopharynx(): TnmClassification {
       {
         code: 'T4',
         definition:
-          'Extension intracrânienne, atteinte des nerfs crâniens, de l’hypopharynx, de l’orbite, de la glande parotide et/ou infiltration étendue des tissus mous au-delà de la face latérale du muscle ptérygoïdien latéral',
+          'Tumeur avec l’un des éléments suivants : extension intracrânienne, atteinte clinique et/ou radiologique certaine des nerfs crâniens, atteinte de l’hypopharynx, envahissement de l’orbite, atteinte de la glande parotide, infiltration au-delà de la face antérolatérale du muscle ptérygoïdien latéral',
       },
     ],
     N: [
@@ -406,61 +392,74 @@ function nasopharynx(): TnmClassification {
 
 function oropharynxP16Positif(pathologic: boolean): TnmClassification {
   return {
-    edition: AJCC8_A_METTRE_A_JOUR,
+    edition: UICC9,
     title: 'Oropharynx HPV positif (p16+)',
-    T: T_OROPHARYNX_P16_POS,
+    T: [
+      { code: 'T0', definition: 'Pas de tumeur primitive décelable, mais métastase ganglionnaire cervicale p16 positive (HPV)' },
+      { code: 'T1', definition: 'Tumeur ≤ 2 cm' },
+      { code: 'T2', definition: 'Tumeur > 2 cm et ≤ 4 cm' },
+      { code: 'T3', definition: 'Tumeur > 4 cm, ou extension à la face linguale de l’épiglotte' },
+      {
+        code: 'T4',
+        definition:
+          'Envahissement de l’un des éléments suivants : larynx, muscles profonds / extrinsèques de la langue (génioglosse, hyoglosse, palatoglosse, styloglosse), muscle ptérygoïdien médial ou latéral, palais dur, mandibule, apophyses ptérygoïdes, nasopharynx, base du crâne, ou engainement de l’artère carotide',
+      },
+    ],
     N: pathologic
       ? [
           NX,
-          { code: 'N0', definition: 'Pas de métastase ganglionnaire régionale' },
-          { code: 'N1', definition: '1 à 4 ganglions envahis' },
-          { code: 'N2', definition: 'Plus de 4 ganglions envahis' },
+          N0,
+          { code: 'N1', definition: '1 à 4 ganglions envahis sans ENE pathologique certaine' },
+          { code: 'N1a', definition: '1 ganglion envahi sans ENE pathologique certaine' },
+          { code: 'N1b', definition: '2 à 4 ganglions envahis sans ENE pathologique certaine' },
+          {
+            code: 'N2',
+            definition: '1 à 4 ganglions envahis avec ENE pathologique certaine, ou plus de 4 ganglions envahis sans ENE pathologique certaine',
+          },
+          { code: 'N3', definition: 'Plus de 4 ganglions envahis avec ENE pathologique certaine' },
         ]
       : [
           NX,
           N0,
-          { code: 'N1', definition: 'Un ou plusieurs ganglions homolatéraux, tous ≤ 6 cm' },
-          { code: 'N2', definition: 'Ganglions controlatéraux ou bilatéraux, tous ≤ 6 cm' },
-          { code: 'N3', definition: 'Ganglion(s) > 6 cm' },
+          {
+            code: 'N1',
+            definition: 'Ganglion(s) homolatéral(aux), tous ≤ 6 cm, sans ENE certaine à l’imagerie et/ou cliniquement',
+          },
+          {
+            code: 'N2',
+            definition:
+              'Ganglion(s) homolatéral(aux), tous ≤ 6 cm, avec ENE certaine à l’imagerie et/ou cliniquement ; ou ganglions controlatéraux ou bilatéraux, tous ≤ 6 cm, sans ENE certaine',
+          },
+          {
+            code: 'N3',
+            definition: 'Ganglion(s) > 6 cm, ou ganglions controlatéraux ou bilatéraux avec ENE certaine à l’imagerie et/ou cliniquement',
+          },
         ],
     M: M_STANDARD,
-    stages: pathologic
-      ? [
-          { stage: 'I', combos: [['T0, T1, T2', 'N0, N1', 'M0']] },
-          {
-            stage: 'II',
-            combos: [
-              ['T0, T1, T2', 'N2', 'M0'],
-              ['T3, T4', 'N0, N1', 'M0'],
-            ],
-          },
-          { stage: 'III', combos: [['T3, T4', 'N2', 'M0']] },
-          { stage: 'IV', combos: [['Tout T', 'Tout N', 'M1']] },
-        ]
-      : [
-          { stage: 'I', combos: [['T0, T1, T2', 'N0, N1', 'M0']] },
-          {
-            stage: 'II',
-            combos: [
-              ['T0, T1, T2', 'N2', 'M0'],
-              ['T3', 'N0, N1, N2', 'M0'],
-            ],
-          },
-          {
-            stage: 'III',
-            combos: [
-              ['T0, T1, T2, T3, T4', 'N3', 'M0'],
-              ['T4', 'Tout N', 'M0'],
-            ],
-          },
-          { stage: 'IV', combos: [['Tout T', 'Tout N', 'M1']] },
+    stages: [
+      { stage: 'I', combos: [['T0, T1, T2', 'N0, N1', 'M0']] },
+      {
+        stage: 'II',
+        combos: [
+          ['T0, T1, T2', 'N2', 'M0'],
+          ['T3', 'N0, N1, N2', 'M0'],
         ],
+      },
+      {
+        stage: 'III',
+        combos: [
+          ['Tout T', 'N3', 'M0'],
+          ['T4', 'Tout N', 'M0'],
+        ],
+      },
+      { stage: 'IV', combos: [['Tout T', 'Tout N', 'M1']] },
+    ],
     notes: [
-      '⚠️ Tableaux de la 8e édition. La 9e édition UICC modifie le N et les stades : en clinique, une ENE radiologique ou clinique classe au minimum cN2 ; en pathologique, le pN tient compte du nombre de ganglions et de l’ENE pathologique, avec des regroupements en stades révisés. Tableaux détaillés à intégrer.',
-      'Tumeurs avec surexpression de p16 en immunohistochimie. Pas de catégorie Tis.',
+      'Tumeurs p16 positives (HPV). Pas de catégorie Tis.',
       pathologic
-        ? 'Classification pathologique : le N repose sur le nombre de ganglions envahis.'
-        : 'Classification clinique : le N repose sur la latéralité et la taille des ganglions.',
+        ? 'ENE pathologique : la tumeur, présente dans un ganglion, franchit toute l’épaisseur de sa capsule vers le tissu conjonctif adjacent. Un dépôt tumoral dans les tissus mous, là où un ganglion est attendu, compte comme au moins un ganglion avec ENE.'
+        : 'ENE clinique : envahissement de la peau, ou des tissus mous avec fixation profonde aux muscles ou structures adjacentes, ou signes cliniques d’atteinte nerveuse. L’ENE certaine à l’imagerie devient la méthode de référence.',
+      'Le regroupement en stades est celui de la source (un seul tableau, appliqué au cTNM et au pTNM).',
     ],
   };
 }
@@ -476,6 +475,7 @@ export function getTnmClassification({ localisation, pathologic, p16Positif }: T
     case 'Cavité buccale':
       return standard('Cavité buccale et lèvre', T_CAVITE_BUCCALE, pathologic, [
         'DOI : profondeur d’invasion (et non épaisseur tumorale). Une érosion superficielle de l’os ou d’une alvéole dentaire par une tumeur gingivale ne suffit pas à classer T4.',
+        'Depuis la 9e édition, l’envahissement superficiel de la peau adjacente (vermillon sec ou bord du vermillon) ne suffit pas à classer T4a.',
       ]);
     case 'Hypopharynx':
       return standard('Hypopharynx', T_HYPOPHARYNX, pathologic);
@@ -489,11 +489,51 @@ export function getTnmClassification({ localisation, pathologic, p16Positif }: T
       return standard('Fosses nasales (cavité nasale et ethmoïde)', T_FOSSES_NASALES_ETHMOIDE, pathologic);
     case 'Glande salivaire':
       return {
-        ...standard('Glandes salivaires', T_GLANDE_SALIVAIRE, pathologic, [
-          '⚠️ Catégorie N de la 8e édition. La 9e édition UICC fonde le N clinique et pathologique sur le nombre de ganglions et l’ENE : N1 = 1 à 3 ganglions sans ENE ; N2 = plus de 3 ganglions ou ENE. Tableaux détaillés (N3, stades) à intégrer.',
-          'S’applique à toutes les histologies des glandes salivaires principales et, depuis la 9e édition, aux carcinomes des glandes salivaires accessoires des voies aérodigestives supérieures. L’extension extraparenchymateuse (T3) est clinique ou macroscopique : envahissement des tissus mous ou d’un nerf, hors structures du T4a et du T4b ; l’extension microscopique seule ne compte pas.',
-        ]),
-        edition: AJCC8_A_METTRE_A_JOUR,
+        edition: UICC9,
+        title: 'Glandes salivaires',
+        T: T_GLANDE_SALIVAIRE,
+        N: pathologic
+          ? [
+              NX,
+              N0,
+              { code: 'N1', definition: '1 à 3 ganglions envahis sans ENE pathologique certaine' },
+              { code: 'N2', definition: 'Plus de 3 ganglions envahis, ou tout ganglion avec ENE pathologique certaine' },
+            ]
+          : [
+              NX,
+              N0,
+              { code: 'N1', definition: '1 à 3 ganglions homolatéraux sans ENE certaine à l’imagerie ou cliniquement' },
+              {
+                code: 'N2',
+                definition: 'Plus de 3 ganglions, ou tout ganglion avec ENE certaine à l’imagerie et/ou cliniquement',
+              },
+            ],
+        M: M_STANDARD,
+        stages: [
+          { stage: '0', combos: [['Tis', 'N0', 'M0']] },
+          { stage: 'I', combos: [['T1', 'N0', 'M0']] },
+          { stage: 'II', combos: [['T2', 'N0', 'M0']] },
+          {
+            stage: 'IIIA',
+            combos: [
+              ['T3, T4', 'N0', 'M0'],
+              ['T1, T2', 'N1', 'M0'],
+            ],
+          },
+          {
+            stage: 'IIIB',
+            combos: [
+              ['T1, T2', 'N2', 'M0'],
+              ['T3, T4', 'N1, N2', 'M0'],
+            ],
+          },
+          { stage: 'IV', combos: [['Tout T', 'Tout N', 'M1']] },
+        ],
+        notes: [
+          'S’applique aux carcinomes des glandes salivaires principales et des glandes salivaires accessoires des voies aérodigestives supérieures.',
+          'Os : la destruction des os intrinsèques d’un sinus n’est pas un envahissement osseux pour les tumeurs de la base du crâne ; l’érosion de la corticale non plus ; une tumeur salivaire accessoire née dans l’os n’est pas considérée comme un envahissement osseux.',
+          'ENE à l’imagerie : signes radiologiques certains de franchissement de la capsule ganglionnaire vers la graisse périganglionnaire ou les tissus adjacents (peau, muscle, paquet vasculo-nerveux), ou masse ganglionnaire coalescente.',
+        ],
       };
   }
 }

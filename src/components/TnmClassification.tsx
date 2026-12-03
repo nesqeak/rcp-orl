@@ -135,13 +135,23 @@ export const TnmClassification: React.FC = () => {
       <ClassificationTable title="Métastases à distance (M)" rows={classification.M} prefix="" />
       <StageTable stages={classification.stages} prefix={prefix} />
 
-      {classification.notes.length > 0 && (
-        <div className="space-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 px-1 leading-snug">
-          {classification.notes.map((note) => (
-            <p key={note}>{note}</p>
-          ))}
-        </div>
-      )}
+      <div className="space-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 px-1 leading-snug">
+        {classification.notes.map((note) => (
+          <p key={note}>{note}</p>
+        ))}
+        <p>
+          Source : UICC 9e édition (2025), d’après Mondal J et al., Asian Pac J Cancer Biol 2026;11(1):251-257 (
+          <a
+            href="https://doi.org/10.31557/APJCB.2026.11.1.251"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline text-teal-700 dark:text-teal-400"
+          >
+            doi:10.31557/APJCB.2026.11.1.251
+          </a>
+          ).
+        </p>
+      </div>
     </div>
   );
 };
