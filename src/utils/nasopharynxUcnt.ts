@@ -7,12 +7,12 @@ import { DoseProposition, RcpFormTumeurEnPlace, StadeN, StadeT } from '../types'
 
 export type StadeTnm9 = 'IA' | 'IB' | 'II' | 'III' | 'indéterminé';
 
-/** Regroupement TNM9 : IA = T1N0 ; IB = T1N1, T2N0, T2N1 ; II = T1-2 N2, T3 N0-2 ; III = T4 ou N3. */
+/** Regroupement TNM9 (UICC/AJCC 9e édition) : IA = T1-2 N0 ; IB = T1-2 N1 ; II = T1-2 N2, T3 N0-2 ; III = T4 ou N3. */
 export function stageTnm9Nasopharynx(t: StadeT, n: StadeN): StadeTnm9 {
   if (t === '4' || n === '3') return 'III';
   if (t === 'X') return n === '2' ? 'II' : 'indéterminé';
   if (t === '3' || n === '2') return 'II';
-  if (t === '1' && n === '0') return 'IA';
+  if (n === '0') return 'IA';
   return 'IB';
 }
 

@@ -2,7 +2,11 @@ import { LocalisationENT } from '../types';
 
 /**
  * Classifications TNM et regroupements en stades des cancers ORL (carcinomes).
- * Nasopharynx : AJCC/UICC 9e édition (2024). Autres localisations : AJCC 8e édition (version corrigée 2018).
+ * UICC 9e édition (« UICC 9th Edition TNM Classification for Head and Neck Malignancies: What is New? »,
+ * Turk Arch Otorhinolaryngol 2025, doi:10.4274/tao.2025.2025-11-14) : modifications
+ * pour le nasopharynx, l'oropharynx HPV+ et les glandes salivaires ; les autres localisations sont inchangées par
+ * rapport à la 8e édition (version corrigée 2018). Les tableaux 9e édition de l'oropharynx HPV+ et des glandes
+ * salivaires restent à intégrer : la 8e édition est affichée avec un avertissement.
  */
 
 export interface TnmRow {
@@ -36,8 +40,9 @@ export interface TnmQuery {
   p16Positif: boolean;
 }
 
-const AJCC8 = 'AJCC 8e édition';
-const AJCC9 = 'AJCC/UICC 9e édition (2024)';
+const UICC9_INCHANGEE = 'UICC 9e édition (identique à la 8e)';
+const UICC9 = 'UICC/AJCC 9e édition';
+const AJCC8_A_METTRE_A_JOUR = '8e édition (9e à intégrer)';
 
 const TX: TnmRow = { code: 'TX', definition: 'Tumeur primitive non évaluable' };
 const TIS: TnmRow = { code: 'Tis', definition: 'Carcinome in situ' };
@@ -308,7 +313,7 @@ const T_GLANDE_SALIVAIRE: TnmRow[] = [
 // ---------------------------------------------------------------------------
 
 const standard = (title: string, T: TnmRow[], pathologic: boolean, extraNotes: string[] = []): TnmClassification => ({
-  edition: AJCC8,
+  edition: UICC9_INCHANGEE,
   title,
   T,
   N: pathologic ? N_PATHOLOGIQUE : N_CLINIQUE,
@@ -319,7 +324,7 @@ const standard = (title: string, T: TnmRow[], pathologic: boolean, extraNotes: s
 
 function nasopharynx(): TnmClassification {
   return {
-    edition: AJCC9,
+    edition: UICC9,
     title: 'Nasopharynx',
     T: [
       TX,
@@ -357,9 +362,13 @@ function nasopharynx(): TnmClassification {
       {
         code: 'N2',
         definition:
-          'Atteinte ganglionnaire cervicale bilatérale ≤ 6 cm, au-dessus du bord inférieur du cartilage cricoïde, sans ENE radiologique avancée ; ou atteinte uni- ou bilatérale avec ENE radiologique avancée (envahissement des muscles adjacents, de la peau et/ou du paquet vasculo-nerveux)',
+          'Atteinte ganglionnaire cervicale bilatérale ≤ 6 cm, au-dessus du bord inférieur du cartilage cricoïde, sans ENE radiologique avancée',
       },
-      { code: 'N3', definition: 'Ganglion(s) > 6 cm et/ou extension sous le bord inférieur du cartilage cricoïde' },
+      {
+        code: 'N3',
+        definition:
+          'Ganglion(s) > 6 cm, et/ou extension sous le bord inférieur du cartilage cricoïde, et/ou ENE radiologique avancée (envahissement de la peau, des muscles, des glandes salivaires et/ou du paquet vasculo-nerveux)',
+      },
     ],
     M: [
       { code: 'M0', definition: 'Pas de métastase à distance' },
@@ -368,14 +377,8 @@ function nasopharynx(): TnmClassification {
     ],
     stages: [
       { stage: '0', combos: [['Tis', 'N0', 'M0']] },
-      { stage: 'IA', combos: [['T1', 'N0', 'M0']] },
-      {
-        stage: 'IB',
-        combos: [
-          ['T0, T1', 'N1', 'M0'],
-          ['T2', 'N0, N1', 'M0'],
-        ],
-      },
+      { stage: 'IA', combos: [['T1, T2', 'N0', 'M0']] },
+      { stage: 'IB', combos: [['T0, T1, T2', 'N1', 'M0']] },
       {
         stage: 'II',
         combos: [
@@ -395,14 +398,15 @@ function nasopharynx(): TnmClassification {
     ],
     notes: [
       'S’applique à tous les carcinomes du nasopharynx. Les critères pathologiques (pTNM) sont les mêmes que les critères cliniques.',
-      'ENE radiologique avancée : extension extraganglionnaire envahissant les muscles adjacents, la peau et/ou le paquet vasculo-nerveux.',
+      'ENE radiologique avancée : extension extraganglionnaire envahissant la peau, les muscles, les glandes salivaires et/ou le paquet vasculo-nerveux ; elle classe N3.',
+      'Les M1 sont désormais tous en stade IV : IVA (M1a, ≤ 3 lésions) et IVB (M1b, > 3 lésions).',
     ],
   };
 }
 
 function oropharynxP16Positif(pathologic: boolean): TnmClassification {
   return {
-    edition: AJCC8,
+    edition: AJCC8_A_METTRE_A_JOUR,
     title: 'Oropharynx HPV positif (p16+)',
     T: T_OROPHARYNX_P16_POS,
     N: pathologic
@@ -452,6 +456,7 @@ function oropharynxP16Positif(pathologic: boolean): TnmClassification {
           { stage: 'IV', combos: [['Tout T', 'Tout N', 'M1']] },
         ],
     notes: [
+      '⚠️ Tableaux de la 8e édition. La 9e édition UICC modifie le N et les stades : en clinique, une ENE radiologique ou clinique classe au minimum cN2 ; en pathologique, le pN tient compte du nombre de ganglions et de l’ENE pathologique, avec des regroupements en stades révisés. Tableaux détaillés à intégrer.',
       'Tumeurs avec surexpression de p16 en immunohistochimie. Pas de catégorie Tis.',
       pathologic
         ? 'Classification pathologique : le N repose sur le nombre de ganglions envahis.'
@@ -483,8 +488,12 @@ export function getTnmClassification({ localisation, pathologic, p16Positif }: T
     case 'Fosses nasales':
       return standard('Fosses nasales (cavité nasale et ethmoïde)', T_FOSSES_NASALES_ETHMOIDE, pathologic);
     case 'Glande salivaire':
-      return standard('Glandes salivaires principales', T_GLANDE_SALIVAIRE, pathologic, [
-        'S’applique à toutes les histologies des glandes salivaires principales (parotide, sous-mandibulaire, sublinguale). L’extension extraparenchymateuse est clinique ou macroscopique (l’extension microscopique seule ne compte pas).',
-      ]);
+      return {
+        ...standard('Glandes salivaires', T_GLANDE_SALIVAIRE, pathologic, [
+          '⚠️ Catégorie N de la 8e édition. La 9e édition UICC fonde le N clinique et pathologique sur le nombre de ganglions et l’ENE : N1 = 1 à 3 ganglions sans ENE ; N2 = plus de 3 ganglions ou ENE. Tableaux détaillés (N3, stades) à intégrer.',
+          'S’applique à toutes les histologies des glandes salivaires principales et, depuis la 9e édition, aux carcinomes des glandes salivaires accessoires des voies aérodigestives supérieures. L’extension extraparenchymateuse (T3) est clinique ou macroscopique : envahissement des tissus mous ou d’un nerf, hors structures du T4a et du T4b ; l’extension microscopique seule ne compte pas.',
+        ]),
+        edition: AJCC8_A_METTRE_A_JOUR,
+      };
   }
 }
