@@ -83,11 +83,11 @@ export interface RcpFormAdjuvant {
 export type RcpFormData = RcpFormTumeurEnPlace | RcpFormAdjuvant;
 
 export type DoseProposition =
-  | 'Radiothérapie 70Gy en 33 à 35 fractions'
-  | 'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine'
-  | 'Chimiothérapie d’induction GP (ou TPF) puis radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine'
-  | 'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine ou radiothérapie 70Gy en 33 à 35 fractions seule si réponse > 80%'
-  | 'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cetuximab'
+  | 'Radiothérapie 70Gy'
+  | 'Radiothérapie 70Gy potentialisée par du cisplatine'
+  | 'Chimiothérapie d’induction GP (ou TPF) puis radiothérapie 70Gy potentialisée par du cisplatine'
+  | 'Radiothérapie 70Gy potentialisée par du cisplatine ou radiothérapie 70Gy seule si réponse > 80%'
+  | 'Radiothérapie 70Gy potentialisée par du cetuximab'
   | 'Radiothérapie 66Gy potentialisée par du cisplatine'
   | 'Radiothérapie 64.8Gy (2.4Gy/fx)'
   | 'Radiothérapie 63.6Gy'

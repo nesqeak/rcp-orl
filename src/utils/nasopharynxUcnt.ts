@@ -19,11 +19,11 @@ export function stageTnm9Nasopharynx(t: StadeT, n: StadeN): StadeTnm9 {
 export const isNasopharynxUcnt = (data: { localisation: string; histologie: string }) =>
   data.localisation === 'Nasopharynx' && data.histologie === 'UCNT';
 
-const RT_SEULE: DoseProposition = 'Radiothérapie 70Gy en 33 à 35 fractions';
+const RT_SEULE: DoseProposition = 'Radiothérapie 70Gy';
 const RT_CISPLATINE: DoseProposition =
-  'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine';
+  'Radiothérapie 70Gy potentialisée par du cisplatine';
 const INDUCTION_PUIS_RT_CISPLATINE: DoseProposition =
-  'Chimiothérapie d’induction GP (ou TPF) puis radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine';
+  'Chimiothérapie d’induction GP (ou TPF) puis radiothérapie 70Gy potentialisée par du cisplatine';
 
 const DOSE =
   'Radiothérapie IMRT avec guidage par l’image quotidien : 70 Gy en 33–35 fractions (2–2,12 Gy), 5 fractions par semaine sur 7 semaines ; 66–68 Gy envisageables pour une petite tumeur très répondeuse.';

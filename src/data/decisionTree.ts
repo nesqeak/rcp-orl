@@ -317,7 +317,7 @@ export const DECISION_TREE_NODES: TreeNode[] = [
     condition: 'Nasopharynx UCNT T1-2 N2, T3 N1-2, T4 ou N3 (TNM9)',
     keyRules: [
       'Induction GP (ou TPF) toutes les 3 semaines × 3 (2 au minimum) ; imagerie ≤ 14 jours après la dernière cure, RT-chimio ≤ 28 jours après le J1 de la dernière cure',
-      'Puis RT 70 Gy en 33–35 fractions + cisplatine',
+      'Puis RT 70 Gy + cisplatine',
       'Résidu post-induction 70 Gy, extension pré-induction ≥ 60 Gy',
       'Sans induction ➔ RT-chimio puis chimiothérapie adjuvante (PF, GP ou capécitabine)',
       'Capécitabine métronomique 650 mg/m² × 2/j pendant 1 an après induction + RT-chimio (sauf T3N1), surtout si ADN EBV persistant ou résidu',
@@ -431,7 +431,7 @@ export const DECISION_TREE_NODES: TreeNode[] = [
       'Sans chimiothérapie d’induction',
       'Éligible au cisplatine',
     ],
-    prescription: 'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine',
+    prescription: 'Radiothérapie 70Gy potentialisée par du cisplatine',
     doseBadgeColor: 'bg-red-600 text-white font-bold',
     rationale:
       'Radiochimiothérapie concomitante par cisplatine de référence pour les tumeurs HPV négatives localement avancées.',
@@ -456,7 +456,7 @@ export const DECISION_TREE_NODES: TreeNode[] = [
     keyRules: [
       'Chimiothérapie d’induction préalable reçue',
       'Si réponse tumorale > 80% ➔ Radiothérapie 70Gy seule possible',
-      'Sinon ➔ Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cisplatine',
+      'Sinon ➔ Radiothérapie 70Gy potentialisée par du cisplatine',
     ],
     prescription: 'RT 70Gy + Cisplatine ou RT 70Gy seule si réponse > 80%',
     doseBadgeColor: 'bg-violet-600 text-white font-bold',
@@ -486,7 +486,7 @@ export const DECISION_TREE_NODES: TreeNode[] = [
       'Statut HPV négatif',
       'Sans chimiothérapie d’induction préalable',
     ],
-    prescription: 'Radiothérapie 70Gy en 33 à 35 fractions potentialisée par du cetuximab',
+    prescription: 'Radiothérapie 70Gy potentialisée par du cetuximab',
     doseBadgeColor: 'bg-amber-600 text-white font-bold',
     rationale:
       'Alternative validée au cisplatine par thérapie ciblée anti-EGFR (Cetuximab) pour les patients inaptes aux sels de platine.',
@@ -514,7 +514,7 @@ export const DECISION_TREE_NODES: TreeNode[] = [
       'Statut HPV négatif',
       'Hors indication d’hypofractionnement laryngé pur',
     ],
-    prescription: 'Radiothérapie 70Gy en 33 à 35 fractions',
+    prescription: 'Radiothérapie 70Gy',
     doseBadgeColor: 'bg-slate-700 text-white font-bold',
     rationale:
       'Radiothérapie normofractionnée exclusive 70 Gy sans chimiothérapie concomitante pour les stades précoces N0.',
