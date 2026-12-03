@@ -170,7 +170,7 @@ export const DecisionTree: React.FC<DecisionTreeProps> = ({ onSelectCase }) => {
                 <span className={cx('w-3 h-3 rounded-full inline-block', section.dotClass)} />
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">{section.title}</h3>
               </div>
-              <span className="text-xs text-slate-500 font-medium">{nodes.length} branche(s)</span>
+              <span className="text-xs text-slate-500 font-medium whitespace-nowrap">{nodes.length} branche(s)</span>
             </div>
 
             {nodes.length === 0 ? (
@@ -216,30 +216,27 @@ const TreeNodeCard: React.FC<TreeNodeCardProps> = ({ node, isExpanded, onToggle,
     <button
       onClick={onToggle}
       aria-expanded={isExpanded}
-      className="w-full text-left p-3.5 flex items-center justify-between gap-3 select-none"
+      className="w-full text-left p-3.5 flex items-start gap-3 select-none"
     >
-      <div className="flex items-center gap-3 min-w-0">
-        <div className="text-slate-400 dark:text-slate-500 shrink-0">
-          {isExpanded ? (
-            <ChevronDown className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-          ) : (
-            <ChevronRight className="w-4 h-4" />
-          )}
-        </div>
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 flex-wrap mb-1">
-            <span className={cx('text-[10px] font-bold px-2 py-0.5 rounded-full border', node.badgeColor)}>
-              {node.badge}
-            </span>
-            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">{node.condition}</span>
-          </div>
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">{node.title}</h4>
-        </div>
+      <div className="text-slate-400 dark:text-slate-500 shrink-0 mt-0.5">
+        {isExpanded ? (
+          <ChevronDown className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+        ) : (
+          <ChevronRight className="w-4 h-4" />
+        )}
       </div>
-
-      <span className={cx('shrink-0 inline-block px-2.5 py-1 rounded-lg text-xs tracking-tight', node.doseBadgeColor)}>
-        {node.prescription}
-      </span>
+      <div className="min-w-0 flex-1 space-y-1.5">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className={cx('text-[10px] font-bold px-2 py-0.5 rounded-full border', node.badgeColor)}>
+            {node.badge}
+          </span>
+          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">{node.condition}</span>
+        </div>
+        <h4 className="text-sm font-bold text-slate-900 dark:text-white">{node.title}</h4>
+        <span className={cx('inline-block px-2.5 py-1 rounded-lg text-xs tracking-tight', node.doseBadgeColor)}>
+          {node.prescription}
+        </span>
+      </div>
     </button>
 
     {isExpanded && (
