@@ -88,7 +88,8 @@ export const TnmClassification: React.FC = () => {
   return (
     <Page>
       <TitleBanner
-        icon={<TableProperties className="w-5 h-5 text-teal-200" />}
+        color="amber"
+        icon={<TableProperties className="w-5 h-5 text-white/80" />}
         title="Classification TNM"
         subtitle="Catégories T, N, M et regroupement en stades par localisation."
       />

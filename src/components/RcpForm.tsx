@@ -169,7 +169,7 @@ export const RcpForm: React.FC<RcpFormProps> = ({ onSubmit, onCancel, initialDat
   return (
     <Page>
       <TitleBanner
-        icon={<Stethoscope className="w-5 h-5 text-teal-200" />}
+        icon={<Stethoscope className="w-5 h-5 text-white/80" />}
         title="Saisie dossier RCP"
         subtitle="Sélectionnez les caractéristiques anatomocliniques du patient"
       />

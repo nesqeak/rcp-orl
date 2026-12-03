@@ -83,7 +83,8 @@ export const DecisionTree: React.FC<DecisionTreeProps> = ({ onSelectCase }) => {
   return (
     <Page className="space-y-6 pb-24">
       <TitleBanner
-        icon={<GitFork className="w-5 h-5 text-teal-200" />}
+        color="emerald"
+        icon={<GitFork className="w-5 h-5 text-white/80" />}
         title="Synthèse des indications & doses"
         subtitle="Cartographie selon la situation (adjuvante ou en place), le stade T/N, l’histologie, les marges chirurgicales et l’éligibilité au cisplatine."
         aside={

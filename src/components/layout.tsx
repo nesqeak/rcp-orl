@@ -28,8 +28,17 @@ export const Columns: React.FC<{ left: React.ReactNode; right: React.ReactNode }
     </>
   );
 
+/** Couleur des cadres de titre : celle de l’entrée correspondante du menu d’accueil. */
+const BANNER_COLORS = {
+  teal: { bg: 'bg-teal-800', subtitle: 'text-teal-100' },
+  emerald: { bg: 'bg-emerald-700', subtitle: 'text-emerald-100' },
+  indigo: { bg: 'bg-indigo-700', subtitle: 'text-indigo-100' },
+  amber: { bg: 'bg-amber-700', subtitle: 'text-amber-100' },
+};
+
 interface TitleBannerProps {
   title: string;
+  color?: keyof typeof BANNER_COLORS;
   subtitle?: React.ReactNode;
   icon?: React.ReactNode;
   /** Contenu aligné à droite du titre (étiquette, boutons). */
@@ -37,8 +46,8 @@ interface TitleBannerProps {
 }
 
 /** Cadre de titre de page, de couleur unie. */
-export const TitleBanner: React.FC<TitleBannerProps> = ({ title, subtitle, icon, aside }) => (
-  <div className="bg-teal-800 text-white rounded-2xl p-4 shadow-sm">
+export const TitleBanner: React.FC<TitleBannerProps> = ({ title, subtitle, icon, aside, color = 'teal' }) => (
+  <div className={cx(BANNER_COLORS[color].bg, 'text-white rounded-2xl p-4 shadow-sm')}>
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-2">
         {icon}
@@ -46,6 +55,6 @@ export const TitleBanner: React.FC<TitleBannerProps> = ({ title, subtitle, icon,
       </div>
       {aside}
     </div>
-    {subtitle && <p className="text-xs text-teal-100 mt-1 leading-relaxed">{subtitle}</p>}
+    {subtitle && <p className={cx('text-xs mt-1 leading-relaxed', BANNER_COLORS[color].subtitle)}>{subtitle}</p>}
   </div>
 );

@@ -92,7 +92,8 @@ export const ContouringGuide: React.FC<ContouringGuideProps> = ({
   return (
     <Page className="space-y-4 pb-28">
       <TitleBanner
-        icon={<Layers className="w-5 h-5 text-teal-200" />}
+        color="indigo"
+        icon={<Layers className="w-5 h-5 text-white/80" />}
         title="Recommandations de contourage"
         subtitle="Volumes cibles GTV/CTV HR, IR, BR, aires ganglionnaires & contraintes de dose OAR."
         aside={
