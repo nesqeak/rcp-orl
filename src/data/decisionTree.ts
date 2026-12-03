@@ -257,7 +257,7 @@ export const DECISION_TREE_NODES: TreeNode[] = [
     title: 'Nasopharynx UCNT : stade TNM9 IB',
     badge: 'UCNT · Stade IB',
     badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800',
-    condition: 'Nasopharynx UCNT T1N1, T2N0 ou T2N1 (TNM9)',
+    condition: 'Nasopharynx UCNT T1N1 ou T2N1 (TNM9)',
     keyRules: [
       'Radiochimiothérapie concomitante : RT 70 Gy en 33–35 fractions + cisplatine',
       'Particulièrement indiquée pour les T2N1',
