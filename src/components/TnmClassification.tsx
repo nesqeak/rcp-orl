@@ -5,6 +5,7 @@ import { HISTOLOGIES, LOCALISATIONS } from '../data/options';
 import { getTnmClassification, StageRow, TnmRow } from '../data/tnm';
 import { Card, ChoiceGrid, SectionLabel, SegmentedControl, Select, cx } from './ui';
 import { HPV_OPTIONS } from './clinicalFields';
+import { Columns, Page, TitleBanner } from './layout';
 
 const SITUATION_OPTIONS: { value: SituationType; label: string }[] = [
   { value: 'tumeur_en_place', label: 'Tumeur en place' },
@@ -85,15 +86,15 @@ export const TnmClassification: React.FC = () => {
   const classification = getTnmClassification({ localisation, pathologic, p16Positif });
 
   return (
-    <div className="p-4 max-w-md mx-auto space-y-4 pb-24 animate-fade-in">
-      <div className="bg-gradient-to-r from-amber-700 via-slate-900 to-amber-900 text-white rounded-2xl p-4 shadow-md">
-        <div className="flex items-center gap-2">
-          <TableProperties className="w-5 h-5 text-amber-300" />
-          <h2 className="text-base font-bold tracking-tight">Classification TNM</h2>
-        </div>
-        <p className="text-xs text-amber-100/80 mt-1">Catégories T, N, M et regroupement en stades par localisation.</p>
-      </div>
+    <Page>
+      <TitleBanner
+        icon={<TableProperties className="w-5 h-5 text-teal-200" />}
+        title="Classification TNM"
+        subtitle="Catégories T, N, M et regroupement en stades par localisation."
+      />
 
+      <Columns
+        left={
       <Card className="space-y-3">
         <div className="space-y-1">
           <SectionLabel>Situation</SectionLabel>
@@ -123,6 +124,9 @@ export const TnmClassification: React.FC = () => {
         )}
       </Card>
 
+        }
+        right={
+          <>
       <div className="flex items-center justify-between gap-2 px-1">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white">{classification.title}</h3>
         <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 shrink-0">
@@ -152,6 +156,9 @@ export const TnmClassification: React.FC = () => {
           ).
         </p>
       </div>
-    </div>
+          </>
+        }
+      />
+    </Page>
   );
 };

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { SavedCase } from '../types';
 import { situationLabel } from '../utils/format';
+import { Page, TitleBanner, useWide } from './layout';
 
 interface HomeMenuProps {
   onSelectAvisRcp: () => void;
@@ -91,6 +92,11 @@ const MenuItem: React.FC<MenuItemProps> = ({ icon: Icon, title, description, col
   );
 };
 
+/** Entrées du menu : deux par ligne en affichage ordinateur. */
+const MenuGrid: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div className={useWide() ? 'grid grid-cols-2 gap-3' : 'space-y-3'}>{children}</div>
+);
+
 export const HomeMenu: React.FC<HomeMenuProps> = ({
   onSelectAvisRcp,
   onSelectContouring,
@@ -99,20 +105,15 @@ export const HomeMenu: React.FC<HomeMenuProps> = ({
   savedCases,
   onOpenSavedCase,
 }) => (
-  <div className="p-4 space-y-5 animate-fade-in max-w-md mx-auto">
-    <div className="bg-gradient-to-br from-teal-800 to-slate-900 rounded-2xl p-4 text-white shadow-sm border border-teal-700/50 relative overflow-hidden">
-      <div className="absolute top-0 right-0 -mt-2 -mr-2 w-24 h-24 bg-teal-500/10 rounded-full blur-xl pointer-events-none" />
-      <div className="relative z-10">
-        <h2 className="text-xl font-bold tracking-tight text-white">Guide décisionnel & Contourages</h2>
-        <p className="text-xs text-teal-100/80 mt-1 leading-relaxed">
-          Assistant de poche pour réunions de concertation pluridisciplinaire (RCP) et planification de dose en
-          radiothérapie cervico-faciale.
-        </p>
-      </div>
-    </div>
+  <Page className="space-y-5 pb-10">
+    <TitleBanner
+      title="Guide décisionnel & Contourages"
+      subtitle="Assistant de poche pour réunions de concertation pluridisciplinaire (RCP) et planification de dose en radiothérapie cervico-faciale."
+    />
 
     <div className="space-y-3">
       <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">Menu Principal</h3>
+      <MenuGrid>
       <MenuItem
         icon={UserCheck}
         color="teal"
@@ -141,6 +142,7 @@ export const HomeMenu: React.FC<HomeMenuProps> = ({
         description="Catégories T, N, M et stades par localisation et situation"
         onClick={onSelectTnm}
       />
+      </MenuGrid>
     </div>
 
     {savedCases.length > 0 && (
@@ -181,5 +183,5 @@ export const HomeMenu: React.FC<HomeMenuProps> = ({
         individuellement en réunion de concertation pluridisciplinaire (RCP).
       </p>
     </div>
-  </div>
+  </Page>
 );

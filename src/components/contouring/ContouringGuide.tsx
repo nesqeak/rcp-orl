@@ -6,6 +6,7 @@ import { STEREO_POST_OP_PROPOSITION } from '../../data/options';
 import { computeContouringRecommendations } from '../../utils/contouringEngine';
 import { buildViewerUrl, computeViewerVolumes } from '../../utils/viewerLink';
 import { cx } from '../ui';
+import { Columns, Page, TitleBanner } from '../layout';
 import {
   currentStadeN,
   defaultCase,
@@ -89,134 +90,139 @@ export const ContouringGuide: React.FC<ContouringGuideProps> = ({
   ];
 
   return (
-    <div className="p-4 max-w-md mx-auto space-y-4 pb-28 animate-fade-in">
-      <div className="bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 text-white rounded-2xl p-4 shadow-md border border-indigo-700/50">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-indigo-400" />
-            <h2 className="text-base font-bold tracking-tight text-white">Recommandations de Contourage</h2>
-          </div>
-          <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 bg-indigo-500/30 text-indigo-200 rounded-full border border-indigo-400/30">
+    <Page className="space-y-4 pb-28">
+      <TitleBanner
+        icon={<Layers className="w-5 h-5 text-teal-200" />}
+        title="Recommandations de contourage"
+        subtitle="Volumes cibles GTV/CTV HR, IR, BR, aires ganglionnaires & contraintes de dose OAR."
+        aside={
+          <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 bg-white/15 text-white rounded-full">
             {isAdjuvant ? 'Post-op / Adjuvant' : 'Tumeur en place'}
           </span>
-        </div>
-        <p className="text-xs text-indigo-200/80 mt-1">
-          Volumes cibles GTV/CTV HR, IR, BR, aires ganglionnaires & contraintes de dose OAR.
-        </p>
-      </div>
-
-      {/* Cas clinique (résumé + édition) */}
-      <div className="bg-white dark:bg-slate-800 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700 shadow-2xs space-y-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
-            <Sliders className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-            <span>Situation Clinique : {formData.localisation}</span>
-          </div>
-          <button
-            onClick={() => setIsEditingSituation((prev) => !prev)}
-            aria-expanded={isEditingSituation}
-            className="px-2.5 py-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition flex items-center gap-1 border border-indigo-200 dark:border-indigo-800"
-          >
-            <Edit3 className="w-3 h-3" />
-            {isEditingSituation ? 'Masquer le menu' : 'Modifier le cas'}
-          </button>
-        </div>
-
-        <CaseSummary formData={formData} showMedianLine={showMedianLine} />
-
-        {isEditingSituation && (
-          <CaseEditor
-            formData={formData}
-            onChange={updateCase}
-            onSituationChange={handleSituationChange}
-            onLocalisationChange={handleLocalisationChange}
-            showMedianLine={showMedianLine}
-          />
-        )}
-      </div>
-
-      {recs.isUnilateralIndication && (
-        <div className="bg-emerald-50 dark:bg-emerald-950/40 p-3.5 rounded-2xl border border-emerald-400/50 flex items-start gap-3 shadow-2xs">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-          <div>
-            <span className="font-extrabold text-emerald-950 dark:text-emerald-200 block uppercase tracking-wider text-[11px]">
-              Irradiation Cervicale Unilatérale
-            </span>
-            <p className="text-xs text-emerald-800 dark:text-emerald-300 font-medium mt-0.5 leading-snug">
-              {recs.unilateralReason}
-            </p>
-          </div>
-        </div>
-      )}
-
-      {isAdjuvant && (
-        <div className="bg-amber-50 dark:bg-amber-950/40 p-3 rounded-2xl border border-amber-200 dark:border-amber-800 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Zap className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            <span className="text-xs font-bold text-amber-900 dark:text-amber-200">
-              Indication Stéréo Post-Opératoire (36 Gy)
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setIsStereoPostOp((prev) => !prev);
-              setIsCaseFilled(true);
-            }}
-            aria-pressed={isStereoPostOp}
-            className={cx(
-              'px-3 py-1 rounded-lg text-xs font-bold transition',
-              isStereoPostOp
-                ? 'bg-amber-600 text-white shadow-2xs'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700'
-            )}
-          >
-            {isStereoPostOp ? 'ACTIVÉ' : 'DÉSACTIVÉ'}
-          </button>
-        </div>
-      )}
-
-      <SubstructureChecklist
-        substructures={availableSubstructures}
-        selected={selectedSubstructures}
-        onToggle={(id) => updateSubstructures((prev) => toggleItem(prev, id))}
-        onToggleAll={toggleAllSubstructures}
-        isNasopharynx={isNasopharynx}
+        }
       />
 
-      {currentStadeN(formData) !== '0' && (
-        <NodalAreasChecklist
-          selected={formData.nodalAreas ?? []}
-          onToggle={(id) => updateCase((prev) => ({ ...prev, nodalAreas: toggleItem(prev.nodalAreas ?? [], id) }))}
-          onClear={() => updateCase((prev) => ({ ...prev, nodalAreas: [] }))}
-        />
-      )}
+      <Columns
+        left={
+          <>
+            {/* Cas clinique (résumé + édition) */}
+            <div className="bg-white dark:bg-slate-800 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700 shadow-2xs space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
+                  <Sliders className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <span>Situation Clinique : {formData.localisation}</span>
+                </div>
+                <button
+                  onClick={() => setIsEditingSituation((prev) => !prev)}
+                  aria-expanded={isEditingSituation}
+                  className="px-2.5 py-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition flex items-center gap-1 border border-indigo-200 dark:border-indigo-800"
+                >
+                  <Edit3 className="w-3 h-3" />
+                  {isEditingSituation ? 'Masquer le menu' : 'Modifier le cas'}
+                </button>
+              </div>
 
-      <div className="flex bg-slate-200 dark:bg-slate-800 p-1 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            aria-pressed={activeTab === tab.id}
-            className={cx(
-              'flex-1 py-2 rounded-lg transition-all flex items-center justify-center gap-1.5',
-              activeTab === tab.id
-                ? 'bg-indigo-600 text-white shadow-2xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              <CaseSummary formData={formData} showMedianLine={showMedianLine} />
+
+              {isEditingSituation && (
+                <CaseEditor
+                  formData={formData}
+                  onChange={updateCase}
+                  onSituationChange={handleSituationChange}
+                  onLocalisationChange={handleLocalisationChange}
+                  showMedianLine={showMedianLine}
+                />
+              )}
+            </div>
+
+            {recs.isUnilateralIndication && (
+              <div className="bg-emerald-50 dark:bg-emerald-950/40 p-3.5 rounded-2xl border border-emerald-400/50 flex items-start gap-3 shadow-2xs">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-extrabold text-emerald-950 dark:text-emerald-200 block uppercase tracking-wider text-[11px]">
+                    Irradiation Cervicale Unilatérale
+                  </span>
+                  <p className="text-xs text-emerald-800 dark:text-emerald-300 font-medium mt-0.5 leading-snug">
+                    {recs.unilateralReason}
+                  </p>
+                </div>
+              </div>
             )}
-          >
-            {tab.icon}
-            {tab.label}
-          </button>
-        ))}
-      </div>
 
-      {activeTab === 'volumes' && <TargetVolumesPanel recs={recs} isNasopharynx={isNasopharynx} />}
-      {activeTab === 'nodal' && <NodalVolumesPanel recs={recs} isNasopharynx={isNasopharynx} />}
-      {activeTab === 'oar' && <OarPanel />}
+            {isAdjuvant && (
+              <div className="bg-amber-50 dark:bg-amber-950/40 p-3 rounded-2xl border border-amber-200 dark:border-amber-800 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                  <span className="text-xs font-bold text-amber-900 dark:text-amber-200">
+                    Indication Stéréo Post-Opératoire (36 Gy)
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsStereoPostOp((prev) => !prev);
+                    setIsCaseFilled(true);
+                  }}
+                  aria-pressed={isStereoPostOp}
+                  className={cx(
+                    'px-3 py-1 rounded-lg text-xs font-bold transition',
+                    isStereoPostOp
+                      ? 'bg-amber-600 text-white shadow-2xs'
+                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700'
+                  )}
+                >
+                  {isStereoPostOp ? 'ACTIVÉ' : 'DÉSACTIVÉ'}
+                </button>
+              </div>
+            )}
 
-      <ReferencesList articles={recs.articlesToDisplay} />
-      <ViewerLink url={viewerUrl} />
-    </div>
+            <SubstructureChecklist
+              substructures={availableSubstructures}
+              selected={selectedSubstructures}
+              onToggle={(id) => updateSubstructures((prev) => toggleItem(prev, id))}
+              onToggleAll={toggleAllSubstructures}
+              isNasopharynx={isNasopharynx}
+            />
+
+            {currentStadeN(formData) !== '0' && (
+              <NodalAreasChecklist
+                selected={formData.nodalAreas ?? []}
+                onToggle={(id) => updateCase((prev) => ({ ...prev, nodalAreas: toggleItem(prev.nodalAreas ?? [], id) }))}
+                onClear={() => updateCase((prev) => ({ ...prev, nodalAreas: [] }))}
+              />
+            )}
+          </>
+        }
+        right={
+          <>
+            <div className="flex bg-slate-200 dark:bg-slate-800 p-1 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  aria-pressed={activeTab === tab.id}
+                  className={cx(
+                    'flex-1 py-2 rounded-lg transition-all flex items-center justify-center gap-1.5',
+                    activeTab === tab.id
+                      ? 'bg-indigo-600 text-white shadow-2xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  )}
+                >
+                  {tab.icon}
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {activeTab === 'volumes' && <TargetVolumesPanel recs={recs} isNasopharynx={isNasopharynx} />}
+            {activeTab === 'nodal' && <NodalVolumesPanel recs={recs} isNasopharynx={isNasopharynx} />}
+            {activeTab === 'oar' && <OarPanel />}
+
+            <ReferencesList articles={recs.articlesToDisplay} />
+            <ViewerLink url={viewerUrl} />
+          </>
+        }
+      />
+    </Page>
   );
 };

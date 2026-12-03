@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, ChevronDown, ChevronRight, Filter, GitFork, S
 import { RcpFormData, SituationType } from '../types';
 import { DECISION_TREE_NODES, DEFAULT_EXPANDED_NODE_IDS, TreeNode } from '../data/decisionTree';
 import { cx } from './ui';
+import { Page, TitleBanner } from './layout';
 
 interface DecisionTreeProps {
   onSelectCase: (presetData: Partial<RcpFormData>) => void;
@@ -80,24 +81,12 @@ export const DecisionTree: React.FC<DecisionTreeProps> = ({ onSelectCase }) => {
   const visibleSections = SECTIONS.filter((s) => activeSituation === 'all' || activeSituation === s.situation);
 
   return (
-    <div className="p-4 max-w-4xl mx-auto space-y-6 pb-24 animate-fade-in">
-      <div className="bg-gradient-to-r from-teal-900 via-slate-900 to-teal-950 text-white rounded-2xl p-5 shadow-sm border border-teal-700/50">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-500/20 text-teal-200 border border-teal-400/30">
-                <GitFork className="w-3.5 h-3.5" />
-                Arbre Décisionnel Interactif
-              </span>
-              <span className="text-xs px-2 py-0.5 bg-slate-800 rounded text-slate-300 font-mono">Référentiel 2026</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">Synthèse des Indications & Doses</h2>
-            <p className="text-xs text-teal-100/80 mt-1 max-w-xl">
-              Cartographie complète selon la situation (adjuvante vs en place), le stade T/N, l’histologie, les marges
-              chirurgicales et l’éligibilité au cisplatine.
-            </p>
-          </div>
-
+    <Page className="space-y-6 pb-24">
+      <TitleBanner
+        icon={<GitFork className="w-5 h-5 text-teal-200" />}
+        title="Synthèse des indications & doses"
+        subtitle="Cartographie selon la situation (adjuvante ou en place), le stade T/N, l’histologie, les marges chirurgicales et l’éligibilité au cisplatine."
+        aside={
           <div className="flex items-center gap-2">
             {[
               { label: 'Tout déplier', onClick: () => setExpandedIds(new Set(DECISION_TREE_NODES.map((n) => n.id))) },
@@ -106,14 +95,14 @@ export const DecisionTree: React.FC<DecisionTreeProps> = ({ onSelectCase }) => {
               <button
                 key={label}
                 onClick={onClick}
-                className="text-xs px-2.5 py-1.5 bg-teal-800/80 hover:bg-teal-700 rounded-lg text-teal-100 transition border border-teal-600/40"
+                className="text-xs px-2.5 py-1.5 bg-white/15 hover:bg-white/25 rounded-lg text-white transition"
               >
                 {label}
               </button>
             ))}
           </div>
-        </div>
-      </div>
+        }
+      />
 
       {/* Filtres */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
@@ -203,7 +192,7 @@ export const DecisionTree: React.FC<DecisionTreeProps> = ({ onSelectCase }) => {
           </div>
         );
       })}
-    </div>
+    </Page>
   );
 };
 

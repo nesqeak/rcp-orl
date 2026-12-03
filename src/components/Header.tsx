@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowLeft, BookmarkCheck, GitFork, Smartphone, Stethoscope } from 'lucide-react';
+import { ArrowLeft, BookmarkCheck, GitFork, Monitor, Smartphone, Stethoscope } from 'lucide-react';
 import { View } from '../types';
 import { cx } from './ui';
+import { useContentWidth } from './layout';
 
 interface HeaderProps {
   currentView: View;
@@ -9,8 +10,8 @@ interface HeaderProps {
   onOpenSavedCases: () => void;
   onOpenDecisionTree: () => void;
   savedCasesCount: number;
-  isMobileFrame: boolean;
-  onToggleMobileFrame: () => void;
+  isWide: boolean;
+  onToggleWide: () => void;
 }
 
 const iconButtonClass = (isActive: boolean) =>
@@ -22,11 +23,11 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenSavedCases,
   onOpenDecisionTree,
   savedCasesCount,
-  isMobileFrame,
-  onToggleMobileFrame,
+  isWide,
+  onToggleWide,
 }) => (
   <header className="sticky top-0 z-40 bg-teal-900 text-white shadow-md border-b border-teal-800">
-    <div className="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+    <div className={cx(useContentWidth(), 'mx-auto px-4 py-3 flex items-center justify-between')}>
       <div className="flex items-center gap-2">
         {currentView === 'home' ? (
           <div className="p-2 bg-teal-800/80 rounded-xl text-teal-300">
@@ -79,13 +80,12 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
 
         <button
-          onClick={onToggleMobileFrame}
-          className={iconButtonClass(isMobileFrame)}
-          title={isMobileFrame ? 'Mode plein écran' : 'Vue maquette smartphone'}
-          aria-label={isMobileFrame ? 'Mode plein écran' : 'Vue maquette smartphone'}
-          aria-pressed={isMobileFrame}
+          onClick={onToggleWide}
+          className={iconButtonClass(false)}
+          title={isWide ? 'Passer à l’affichage smartphone' : 'Passer à l’affichage ordinateur'}
+          aria-label={isWide ? 'Passer à l’affichage smartphone' : 'Passer à l’affichage ordinateur'}
         >
-          <Smartphone className="w-4 h-4" />
+          {isWide ? <Smartphone className="w-4 h-4" /> : <Monitor className="w-4 h-4" />}
         </button>
       </div>
     </div>
