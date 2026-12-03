@@ -85,7 +85,7 @@ export const CaseEditor: React.FC<CaseEditorProps> = ({
         <FieldRow
           className="mt-2 p-2.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700"
           title="Côté de la tumeur :"
-          hint="Détermine le côté des volumes dans la visionneuse"
+          hint="Côté de la tumeur primitive"
         >
           <SegmentedControl
             compact

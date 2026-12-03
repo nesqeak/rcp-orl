@@ -216,7 +216,7 @@ export const ContouringGuide: React.FC<ContouringGuideProps> = ({
       {activeTab === 'oar' && <OarPanel />}
 
       <ReferencesList articles={recs.articlesToDisplay} />
-      <ViewerLink url={viewerUrl} volumes={viewerVolumes} side={side} />
+      <ViewerLink url={viewerUrl} />
     </div>
   );
 };
