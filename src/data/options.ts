@@ -1,5 +1,6 @@
 import {
   EffractionCapsulaire,
+  GradeTumoral,
   HistologieENT,
   LocalisationENT,
   MargesResection,
@@ -38,6 +39,15 @@ export const HISTOLOGIES: HistologieENT[] = [
   'CAC',
   'autre',
 ];
+
+export const GRADES_TUMORAUX: GradeTumoral[] = ['Faible', 'Intermédiaire', 'Haut'];
+
+/** Grade tumoral demandé pour les tumeurs des glandes salivaires d'histologie « autre ». */
+export const asksGradeTumoral = (data: { localisation: LocalisationENT; histologie: HistologieENT }): boolean =>
+  data.localisation === 'Glande salivaire' && data.histologie === 'autre';
+
+/** Pas de statut HPV pour les glandes salivaires. */
+export const asksStatutHpv = (localisation: LocalisationENT): boolean => localisation !== 'Glande salivaire';
 
 export const MARGES_OPTIONS: { value: MargesResection; label: string }[] = [
   { value: 'Envahies', label: 'Envahies (R1/R2)' },

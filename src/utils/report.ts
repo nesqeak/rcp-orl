@@ -1,5 +1,6 @@
 import { RcpFormData, RcpResultOutput } from '../types';
 import { ADN_EBV_LABELS, formatStage, hpvLabel, yesNo } from './format';
+import { asksStatutHpv } from '../data/options';
 import { isNasopharynxUcnt, stageTnm9Nasopharynx } from './nasopharynxUcnt';
 
 /** Avis RCP au format texte, prêt à être collé dans un dossier patient. */
@@ -9,8 +10,9 @@ export function buildRcpReport(formData: RcpFormData, result: RcpResultOutput): 
     `Situation : ${formData.situation === 'tumeur_en_place' ? 'Tumeur en place' : 'Traitement adjuvant (Post-op)'}`,
     `Localisation : ${formData.localisation}`,
     `Stade : ${formatStage(formData)}`,
-    `Statut HPV : ${hpvLabel(formData.statutHPV)}`,
+    ...(asksStatutHpv(formData.localisation) ? [`Statut HPV : ${hpvLabel(formData.statutHPV)}`] : []),
     `Histologie : ${formData.histologie}`,
+    ...(formData.gradeTumoral ? [`Grade tumoral : ${formData.gradeTumoral}`] : []),
     `Éligibilité Cisplatine : ${yesNo(formData.cisplatineEligible)}`,
     formData.situation === 'tumeur_en_place'
       ? `Chimio d'induction : ${yesNo(formData.chimiotherapieInduction)}`

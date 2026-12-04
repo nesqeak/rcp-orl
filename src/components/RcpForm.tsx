@@ -3,6 +3,7 @@ import { CheckCircle2, Stethoscope } from 'lucide-react';
 import {
   AdnEbv,
   EffractionCapsulaire,
+  GradeTumoral,
   HistologieENT,
   LocalisationENT,
   MargesResection,
@@ -16,7 +17,14 @@ import {
 import { getAvailableStadesN, getAvailableStadesT, pickAvailableStade } from '../utils/rcpDecisionEngine';
 import { formatStadeN, formatStadeT } from '../utils/format';
 import { isNasopharynxUcnt, stageTnm9Nasopharynx } from '../utils/nasopharynxUcnt';
-import { HISTOLOGIES, LOCALISATIONS, MARGES_OPTIONS } from '../data/options';
+import {
+  GRADES_TUMORAUX,
+  HISTOLOGIES,
+  LOCALISATIONS,
+  MARGES_OPTIONS,
+  asksGradeTumoral,
+  asksStatutHpv,
+} from '../data/options';
 import { Card, ChoiceGrid, FieldRow, SectionLabel, SegmentedControl, Select, ToggleRow, cx, yesNoOptions } from './ui';
 import { EceChoice, HPV_OPTIONS, NbGanglionsChoice, TailleTumeurChoice } from './clinicalFields';
 import { Columns, Page, TitleBanner } from './layout';
@@ -33,6 +41,7 @@ interface FormState {
   localisation: LocalisationENT;
   statutHPV: boolean;
   histologie: HistologieENT;
+  gradeTumoral: GradeTumoral;
   cisplatineEligible: boolean;
   // Tumeur en place
   stadeT: StadeT;
@@ -59,6 +68,7 @@ const DEFAULT_STATE: FormState = {
   localisation: 'Oropharynx',
   statutHPV: false,
   histologie: 'Carcinome épidermoïde',
+  gradeTumoral: 'Faible',
   cisplatineEligible: true,
   stadeT: '2',
   stadeN: '1',
@@ -89,7 +99,9 @@ function initialState(initialData?: Partial<RcpFormData> | null): FormState {
 }
 
 /** Ramène les stades de la situation active dans la liste des stades disponibles. */
-function normalizeStades(state: FormState): FormState {
+function normalizeStades(input: FormState): FormState {
+  // Pas de statut HPV pour les glandes salivaires
+  const state = asksStatutHpv(input.localisation) ? input : { ...input, statutHPV: false };
   const availableT = getAvailableStadesT(state.localisation);
   const availableN = getAvailableStadesN(state.localisation, state.statutHPV, state.situation);
   return state.situation === 'tumeur_en_place'
@@ -110,6 +122,7 @@ function toFormData(s: FormState): RcpFormData {
     localisation: s.localisation,
     statutHPV: s.statutHPV,
     histologie: s.histologie,
+    gradeTumoral: asksGradeTumoral(s) ? s.gradeTumoral : undefined,
     cisplatineEligible: s.cisplatineEligible,
   };
   if (s.situation === 'tumeur_en_place') {
@@ -249,32 +262,46 @@ export const RcpForm: React.FC<RcpFormProps> = ({ onSubmit, onCancel, initialDat
                 )}
               </Card>
 
-              <Card className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <SectionLabel>Statut HPV (p16)</SectionLabel>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Recherche par immunohistochimie / PCR</p>
+              {asksStatutHpv(state.localisation) && (
+                <Card className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <SectionLabel>Statut HPV (p16)</SectionLabel>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">Recherche par immunohistochimie / PCR</p>
+                    </div>
+                    <SegmentedControl
+                      value={state.statutHPV}
+                      options={HPV_OPTIONS}
+                      onChange={(statutHPV) => update({ statutHPV })}
+                    />
                   </div>
-                  <SegmentedControl
-                    value={state.statutHPV}
-                    options={HPV_OPTIONS}
-                    onChange={(statutHPV) => update({ statutHPV })}
-                  />
-                </div>
 
-                {isEnPlace && state.statutHPV && state.stadeN === '1' && (
-                  <div className="p-3 bg-teal-50 dark:bg-teal-950/40 rounded-xl border border-teal-200 dark:border-teal-800 space-y-1.5 animate-fade-in">
-                    <label className="text-xs font-bold text-teal-900 dark:text-teal-200 block">
-                      Nombre de ganglions envahis (Statut HPV+ & N1) :
-                    </label>
-                    <NbGanglionsChoice value={state.nbGanglions} onChange={(nbGanglions) => update({ nbGanglions })} />
+                  {isEnPlace && state.statutHPV && state.stadeN === '1' && (
+                    <div className="p-3 bg-teal-50 dark:bg-teal-950/40 rounded-xl border border-teal-200 dark:border-teal-800 space-y-1.5 animate-fade-in">
+                      <label className="text-xs font-bold text-teal-900 dark:text-teal-200 block">
+                        Nombre de ganglions envahis (Statut HPV+ & N1) :
+                      </label>
+                      <NbGanglionsChoice value={state.nbGanglions} onChange={(nbGanglions) => update({ nbGanglions })} />
+                    </div>
+                  )}
+                </Card>
+              )}
+
+              <Card className="space-y-3">
+                <div className="space-y-1.5">
+                  <SectionLabel>Histologie</SectionLabel>
+                  <Select value={state.histologie} options={HISTOLOGIES} onChange={(histologie) => update({ histologie })} />
+                </div>
+                {asksGradeTumoral(state) && (
+                  <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-700 animate-fade-in">
+                    <SectionLabel>Grade tumoral</SectionLabel>
+                    <Select
+                      value={state.gradeTumoral}
+                      options={GRADES_TUMORAUX}
+                      onChange={(gradeTumoral) => update({ gradeTumoral })}
+                    />
                   </div>
                 )}
-              </Card>
-
-              <Card className="space-y-1.5">
-                <SectionLabel>Histologie</SectionLabel>
-                <Select value={state.histologie} options={HISTOLOGIES} onChange={(histologie) => update({ histologie })} />
               </Card>
             </>
           }

@@ -24,6 +24,9 @@ export type HistologieENT =
   | 'CAC'
   | 'autre';
 
+/** Grade tumoral des tumeurs des glandes salivaires d'histologie « autre ». */
+export type GradeTumoral = 'Faible' | 'Intermédiaire' | 'Haut';
+
 export type MargesResection =
   | 'Envahies'
   | 'Envahies mais recoupe négative'
@@ -49,6 +52,8 @@ export interface RcpFormTumeurEnPlace {
   statutHPV: boolean;
   nbGanglions?: NbGanglionsHpv;
   histologie: HistologieENT;
+  /** Glande salivaire, histologie « autre » uniquement. */
+  gradeTumoral?: GradeTumoral;
   cisplatineEligible: boolean;
   chimiotherapieInduction: boolean;
   /** Nasopharynx UCNT uniquement. */
@@ -68,6 +73,8 @@ export interface RcpFormAdjuvant {
   stadePN: StadeN;
   statutHPV: boolean;
   histologie: HistologieENT;
+  /** Glande salivaire, histologie « autre » uniquement. */
+  gradeTumoral?: GradeTumoral;
   cisplatineEligible: boolean;
   embolesVasculaires: boolean;
   engainementPerineuronal: boolean;
