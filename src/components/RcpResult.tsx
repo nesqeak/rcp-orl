@@ -15,6 +15,7 @@ import { EffractionCapsulaire, RcpFormData, RcpResultOutput } from '../types';
 import { ADN_EBV_LABELS, formatStage, hpvLabel, situationLabel, yesNo } from '../utils/format';
 import { isNasopharynxUcnt, stageTnm9Nasopharynx } from '../utils/nasopharynxUcnt';
 import { buildRcpReport } from '../utils/report';
+import { asksStatutHpv } from '../data/options';
 import { cx } from './ui';
 import { Columns, Page } from './layout';
 
@@ -47,17 +48,22 @@ function recapItems(formData: RcpFormData): RecapItem[] {
   const items: RecapItem[] = [
     { label: 'Situation', value: situationLabel(formData.situation) },
     { label: 'Stade', value: formatStage(formData) },
-    {
-      label: 'Statut HPV',
-      value: hpvLabel(formData.statutHPV),
-      valueClass: formData.statutHPV ? 'text-teal-600 dark:text-teal-400' : 'text-slate-700 dark:text-slate-300',
-    },
+    ...(asksStatutHpv(formData.localisation)
+      ? [
+          {
+            label: 'Statut HPV',
+            value: hpvLabel(formData.statutHPV),
+            valueClass: formData.statutHPV ? 'text-teal-600 dark:text-teal-400' : 'text-slate-700 dark:text-slate-300',
+          },
+        ]
+      : []),
     {
       label: 'Cisplatine',
       value: formData.cisplatineEligible ? 'Éligible' : 'Inéligible',
       valueClass: formData.cisplatineEligible ? 'text-emerald-600' : 'text-rose-600',
     },
     { label: 'Histologie', value: formData.histologie },
+    ...(formData.gradeTumoral ? [{ label: 'Grade tumoral', value: formData.gradeTumoral }] : []),
   ];
 
   if (formData.situation === 'adjuvant') {

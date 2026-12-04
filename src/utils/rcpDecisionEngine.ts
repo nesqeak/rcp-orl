@@ -180,6 +180,11 @@ function evaluateTumeurEnPlace(data: RcpFormTumeurEnPlace): Decision {
 // --- TRAITEMENT ADJUVANT ---
 
 function evaluateAdjuvant(data: RcpFormAdjuvant): Decision {
+  // Glandes salivaires (hors carcinome épidermoïde) : indications et doses spécifiques
+  if (data.localisation === 'Glande salivaire' && data.histologie !== 'Carcinome épidermoïde') {
+    return evaluateSalivaryAdjuvant(data);
+  }
+
   const {
     localisation,
     stadePT,
@@ -302,4 +307,54 @@ function evaluateAdjuvant(data: RcpFormAdjuvant): Decision {
     'Radiothérapie 60Gy',
     'Indication adjuvante standard en présence de facteurs de risque histologiques ou anatomiques.'
   );
+}
+
+// --- GLANDES SALIVAIRES (ADJUVANT) ---
+
+/**
+ * Radiothérapie adjuvante des tumeurs des glandes salivaires (hors carcinome épidermoïde).
+ * Indication si au moins un critère : ADK ou CAC (quel que soit le TNM), grade intermédiaire ou haut
+ * (histologie « autre »), pT3-T4, marges envahies ou étroites, engainement périnerveux, emboles
+ * vasculaires ou lymphatiques, ganglions envahis.
+ * Dose : 63.6 Gy si marges envahies (R1) ou pN+ avec rupture capsulaire, sinon 60 Gy ; sans cisplatine.
+ */
+function evaluateSalivaryAdjuvant(data: RcpFormAdjuvant): Decision {
+  const { histologie, gradeTumoral, stadePT, stadePN, marges, effractionExtraCapsulaire } = data;
+  const isNPlus = stadePN !== '0' && stadePN !== 'X';
+  const hasRupture = isNPlus && effractionExtraCapsulaire !== 'Non';
+
+  const indications = [
+    (histologie === 'ADK' || histologie === 'CAC') && `histologie ${histologie} (indication quel que soit le TNM)`,
+    histologie === 'autre' &&
+      (gradeTumoral === 'Intermédiaire' || gradeTumoral === 'Haut') &&
+      `grade ${gradeTumoral.toLowerCase()}`,
+    (stadePT === '3' || stadePT === '4') && `stade avancé pT${stadePT}`,
+    marges === 'Envahies' && 'marges envahies (R1/R2)',
+    marges === 'Envahies mais recoupe négative' && 'marges envahies avec recoupe négative',
+    marges === '< 5mm' && 'marges étroites (< 5 mm)',
+    data.engainementPerineuronal && 'engainement périnerveux',
+    data.embolesVasculaires && 'emboles vasculaires ou lymphatiques',
+    isNPlus && `ganglions envahis (pN${stadePN})`,
+  ].filter((x): x is string => typeof x === 'string');
+
+  if (indications.length === 0) {
+    const grade = histologie === 'autre' ? `, grade ${(gradeTumoral ?? 'Faible').toLowerCase()}` : '';
+    return decide(
+      'Surveillance',
+      `Tumeur de glande salivaire (${histologie}${grade}) sans critère d’indication de radiothérapie adjuvante : pT1-T2, pN0, marges saines, sans engainement périnerveux ni emboles.`
+    );
+  }
+
+  const justification = [`Tumeur de glande salivaire, indication de radiothérapie adjuvante : ${indications.join(', ')}.`];
+  const highDoseReasons = [
+    marges === 'Envahies' && 'marges envahies (R1)',
+    hasRupture && 'atteinte ganglionnaire avec rupture capsulaire',
+  ].filter((x): x is string => typeof x === 'string');
+
+  if (highDoseReasons.length > 0) {
+    justification.push(`Dose de 63.6 Gy : ${highDoseReasons.join(' et ')}.`);
+    return { proposition: 'Radiothérapie 63.6Gy', justification };
+  }
+  justification.push('Dose de 60 Gy : ni marges envahies (R1) ni rupture capsulaire ganglionnaire.');
+  return { proposition: 'Radiothérapie 60Gy', justification };
 }
